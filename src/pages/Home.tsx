@@ -46,8 +46,7 @@ export default function Home() {
             Rental management, made simple
           </h1>
           <p className="mx-auto mt-4 max-w-2xl text-lg text-muted-foreground">
-            One place for property owners and tenants to manage properties,
-            leases, rent payments and requests.
+            Acme Inc's personal AI helps you cut through the noise, speed up delivery, and stay focused without switching contexts.
           </p>
           <div className="mt-8 flex justify-center gap-3">
             <Link to={ctaLink} className={buttonVariants({ size: "lg" })}>
