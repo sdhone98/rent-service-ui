@@ -1,10 +1,11 @@
+import "tailwindcss";
 import { createBrowserRouter, Navigate } from "react-router-dom"
 import RequireAuth from "./RequireAuth"
 import GuestOnly from "./GuestOnly"
-import Home from "@/pages/Home"
 import LoginPage from "@/features/auth/LoginPage"
 import OwnerDashboard from "@/pages/owner/Dashboard"
 import TenantDashboard from "@/pages/tenant/Dashboard"
+import Home from "@/pages/Home";
 
 export const router = createBrowserRouter([
   { path: "/", element: <Home /> },
