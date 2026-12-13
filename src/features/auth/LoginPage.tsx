@@ -12,12 +12,12 @@ export default function LoginPage() {
   const dispatch = useAppDispatch()
   const navigate = useNavigate()
   const error = useAppSelector((s) => s.auth.error)
-  const [email, setEmail] = useState("")
+  const [username, setUsername] = useState("")
   const [password, setPassword] = useState("")
 
   const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    const res = await dispatch(loginUser({ email, password }))
+    const res = await dispatch(loginUser({ username, password }))
     if (loginUser.fulfilled.match(res)) navigate(roleHome(res.payload.role), { replace: true })
   }
 
@@ -28,8 +28,8 @@ export default function LoginPage() {
         <CardContent>
           <form onSubmit={onSubmit} className="space-y-4">
             <div className="space-y-2">
-              <Label htmlFor="email">Email</Label>
-              <Input id="email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} required />
+              <Label htmlFor="username">Username</Label>
+              <Input id="username" type="text" value={username} onChange={(e) => setUsername(e.target.value)} required />
             </div>
             <div className="space-y-2">
               <Label htmlFor="password">Password</Label>

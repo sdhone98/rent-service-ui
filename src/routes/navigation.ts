@@ -1,0 +1,15 @@
+import { Building2, FileText, LayoutDashboard, Receipt, Users, Wallet } from "lucide-react"
+import type { NavItem } from "@/components/common/AppSidebar"
+
+export const ownerNav: NavItem[] = [
+  { title: "Dashboard", url: "/owner", icon: LayoutDashboard },
+  { title: "Tenants", url: "/owner/tenants", icon: Users },
+  { title: "Rooms", url: "/owner/rooms", icon: Building2 },
+  { title: "Transactions", url: "/owner/transactions", icon: Receipt },
+]
+
+export const tenantNav: NavItem[] = [
+  { title: "Dashboard", url: "/tenant", icon: LayoutDashboard },
+  { title: "My Lease", url: "/tenant/lease", icon: FileText },
+  { title: "Payments", url: "/tenant/payments", icon: Wallet },
+]

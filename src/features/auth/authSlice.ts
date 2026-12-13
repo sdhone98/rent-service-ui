@@ -1,36 +1,49 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit"
-import { api } from "@/lib/api"
+import { api, getErrorMessage } from "@/lib/api"
 import { tokenStorage } from "@/lib/tokenStorage"
-import type { User } from "@/types/auth"
+import type { Role, User } from "@/types/auth"
 
-type Status = "loading" | "authenticated" | "unauthenticated"
-interface AuthState { user: User | null; status: Status; error: string | null }
+interface LoginData {
+  access: string
+  refresh: string
+  user: { id: number; username: string; name?: string; role: string }
+}
 
-// If a token exists we must verify it before deciding anything,
-// otherwise a page refresh would briefly look "logged out".
+interface AuthState {
+  user: User | null
+  status: "authenticated" | "unauthenticated"
+  error: string | null
+}
+
+// Restore the session on page load / direct URL entry
+const initialUser = tokenStorage.getAccess() ? tokenStorage.getUser() : null
+
 const initialState: AuthState = {
-  user: null,
-  status: tokenStorage.getAccess() ? "loading" : "unauthenticated",
+  user: initialUser,
+  status: initialUser ? "authenticated" : "unauthenticated",
   error: null,
 }
 
-export const loginUser = createAsyncThunk<User, { email: string; password: string }, { rejectValue: string }>(
-  "auth/login",
-  async (creds, { rejectWithValue }) => {
-    try {
-      const { data } = await api.post("/auth/login/", creds)
-      tokenStorage.setTokens(data.access, data.refresh)
-      const me = await api.get<User>("/auth/me/")
-      return me.data
-    } catch {
-      return rejectWithValue("Invalid email or password")
-    }
-  }
-)
+export const loginUser = createAsyncThunk<
+  User,
+  { username: string; password: string },
+  { rejectValue: string }
+>("auth/login", async (creds, { rejectWithValue }) => {
+  try {
+    const { data } = await api.post<LoginData>("/auth/login/", creds) // already unwrapped
 
-export const loadUser = createAsyncThunk<User>("auth/loadUser", async () => {
-  const { data } = await api.get<User>("/auth/me/")
-  return data
+    const role = data.user.role.toLowerCase() as Role   // "TENANT" → "tenant"
+    if (role !== "owner" && role !== "tenant") {
+      return rejectWithValue(`Unknown role: ${data.user.role}`)
+    }
+
+    const user: User = { ...data.user, role }
+    tokenStorage.setTokens(data.access, data.refresh)
+    tokenStorage.setUser(user)
+    return user
+  } catch (err) {
+    return rejectWithValue(getErrorMessage(err, "Invalid username or password"))
+  }
 })
 
 const authSlice = createSlice({
@@ -47,8 +60,6 @@ const authSlice = createSlice({
     b.addCase(loginUser.pending, (s) => { s.error = null })
      .addCase(loginUser.fulfilled, (s, a) => { s.user = a.payload; s.status = "authenticated" })
      .addCase(loginUser.rejected, (s, a) => { s.error = a.payload ?? "Login failed" })
-     .addCase(loadUser.fulfilled, (s, a) => { s.user = a.payload; s.status = "authenticated" })
-     .addCase(loadUser.rejected, (s) => { tokenStorage.clear(); s.user = null; s.status = "unauthenticated" })
   },
 })
 

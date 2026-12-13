@@ -2,20 +2,7 @@ import { Link } from "react-router-dom"
 import { useAppSelector } from "@/app/hooks"
 import { roleHome } from "@/routes/RequireAuth"
 import { buttonVariants } from "@/components/ui/button"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { cn } from "@/lib/utils"
 
-const ownerFeatures = [
-  "List and manage your properties",
-  "Track rent payments and dues",
-  "Manage tenants and lease agreements",
-]
-
-const tenantFeatures = [
-  "View your lease and rent details",
-  "Pay rent and see payment history",
-  "Raise maintenance requests",
-]
 
 export default function Home() {
     
@@ -43,52 +30,16 @@ export default function Home() {
       <main className="flex-1">
         <section className="mx-auto max-w-6xl px-4 py-20 text-center">
           <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">
-            Rental management, made simple
+            Rental Service
           </h1>
           <p className="mx-auto mt-4 max-w-2xl text-lg text-muted-foreground">
             Acme Inc's personal AI helps you cut through the noise, speed up delivery, and stay focused without switching contexts.
           </p>
-          <div className="mt-8 flex justify-center gap-3">
-            <Link to={ctaLink} className={buttonVariants({ size: "lg" })}>
-              {user ? "Open dashboard" : "Get started"}
-            </Link>
-            <a
-              href="#features"
-              className={cn(buttonVariants({ variant: "outline", size: "lg" }))}
-            >
-              Learn more
-            </a>
-          </div>
+          <Link to={ctaLink} className={buttonVariants()}>
+            {ctaLabel}
+          </Link>
         </section>
 
-        {/* Features */}
-        <section id="features" className="mx-auto max-w-6xl px-4 pb-20">
-          <div className="grid gap-6 md:grid-cols-2">
-            <Card>
-              <CardHeader>
-                <CardTitle>For property owners</CardTitle>
-                <CardDescription>Stay in control of your rentals.</CardDescription>
-              </CardHeader>
-              <CardContent>
-                <ul className="list-disc space-y-2 pl-5 text-sm">
-                  {ownerFeatures.map((f) => <li key={f}>{f}</li>)}
-                </ul>
-              </CardContent>
-            </Card>
-
-            <Card>
-              <CardHeader>
-                <CardTitle>For tenants</CardTitle>
-                <CardDescription>Everything about your home in one place.</CardDescription>
-              </CardHeader>
-              <CardContent>
-                <ul className="list-disc space-y-2 pl-5 text-sm">
-                  {tenantFeatures.map((f) => <li key={f}>{f}</li>)}
-                </ul>
-              </CardContent>
-            </Card>
-          </div>
-        </section>
       </main>
 
       {/* Footer */}
