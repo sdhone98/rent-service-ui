@@ -19,7 +19,7 @@ export default function Page({ title, actions, children, className }: PageProps)
             <h1 className="text-2xl font-semibold tracking-tight">{title}</h1>
           </div>
         </div>
-        {actions && <div className="flex items-center gap-2">{actions}</div>}
+        {actions && <div className="flex items-center">{actions}</div>}
       </div>
       <div className="border-b-1"></div>
 

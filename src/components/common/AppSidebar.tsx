@@ -46,7 +46,6 @@ export default function AppSidebar({ label, homeUrl, items }: AppSidebarProps) {
 
       <SidebarContent>
         <SidebarGroup>
-          <SidebarGroupLabel>{label}</SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
               {items.map((item) => (
@@ -80,12 +79,8 @@ export default function AppSidebar({ label, homeUrl, items }: AppSidebarProps) {
                 <div className="text-xs text-muted-foreground">
                   {user?.role ?? user?.role}
                 </div>
-
               </div>
-
-
             </div>
-
           </SidebarMenuItem>
           <SidebarMenuItem>
             <SidebarMenuButton tooltip="Logout" onClick={onLogout}>

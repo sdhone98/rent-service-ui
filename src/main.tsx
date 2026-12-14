@@ -7,11 +7,13 @@ import { router } from './routes'
 import '@fontsource-variable/montserrat'
 import '@fontsource-variable/fira-code'
 import './index.css'
+import { Toaster } from './components/ui/sonner'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <Provider store={store}>
       <RouterProvider router={router} />
+      <Toaster richColors closeButton position="top-right" />
     </Provider>
   </StrictMode>,
 )

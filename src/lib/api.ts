@@ -16,11 +16,11 @@ api.interceptors.request.use((config) => {
 let refreshPromise: Promise<string> | null = null
 
 api.interceptors.response.use(
-  // ✅ Unwrap { status, message, data, errors } → res.data is now the inner data
   (res) => {
     const body = res.data
     if (body && typeof body === "object" && "status" in body && "data" in body) {
       res.data = body.data
+      res.message = body.message
     }
     return res
   },
@@ -55,11 +55,25 @@ api.interceptors.response.use(
   }
 )
 
-// Pulls your backend's error message out of a failed request
 export function getErrorMessage(err: unknown, fallback = "Something went wrong"): string {
   if (axios.isAxiosError(err)) {
     if (!err.response) return "Cannot reach the server"
-    return err.response.data?.message ?? fallback
+    const body = err.response.data
+    return body?.message ?? body?.detail ?? fallback
   }
   return fallback
+}
+
+// Turns the backend "errors" field into a list of readable lines
+export function getErrorDetails(err: unknown): string[] {
+  if (!axios.isAxiosError(err)) return []
+  const errors = err.response?.data?.errors
+  if (!errors) return []
+  if (Array.isArray(errors)) return errors.map(String)
+  if (typeof errors === "object") {
+    return Object.entries(errors).map(
+      ([field, msg]) => `${field}: ${Array.isArray(msg) ? msg.join(", ") : String(msg)}`
+    )
+  }
+  return [String(errors)]
 }

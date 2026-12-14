@@ -11,6 +11,7 @@ import Rooms from "@/pages/owner/Rooms"
 import Transactions from "@/pages/owner/Transactions"
 import AppSidebar from "@/components/common/AppSidebar"
 import { ownerNav, tenantNav } from "./navigation"
+import RegisterMain from "@/pages/owner/AddTenants"
 
 export const router = createBrowserRouter([
   { path: "/", element: <Home /> },
@@ -30,6 +31,7 @@ export const router = createBrowserRouter([
         children: [
           { path: "/owner", element: <OwnerDashboard /> },
           { path: "/owner/tenants", element: <Tenants /> },
+          { path: "/owner/tenants/add", element: <RegisterMain /> },
           { path: "/owner/rooms", element: <Rooms /> },
           { path: "/owner/transactions", element: <Transactions /> },
         ],
