@@ -11,7 +11,7 @@ import Rooms from "@/pages/owner/Rooms"
 import Transactions from "@/pages/owner/Transactions"
 import AppSidebar from "@/components/common/AppSidebar"
 import { ownerNav, tenantNav } from "./navigation"
-import RegisterMain from "@/pages/owner/AddTenants"
+import RegisterMain from "@/pages/owner/TenantsView/AddTenants"
 
 export const router = createBrowserRouter([
   { path: "/", element: <Home /> },

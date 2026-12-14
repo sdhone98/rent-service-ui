@@ -36,11 +36,21 @@ export interface TenantAllDetails {
     id: number
     person: number
     old_add: string
-    st: string        // state
-    dt: string        // district
-    ct: string        // city
+    st: string
+    dt: string
+    ct: string
     pn_code: string
     ts: string
   } | null
-  ts: string          // created at
+  ts: string
+}
+
+export interface RoomMasterDetails {
+  id: number
+  room_no: number
+  flr_no: number
+  add: string
+  build_name: string
+  area: number
+  layout: number
 }
