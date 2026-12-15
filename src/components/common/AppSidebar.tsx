@@ -5,7 +5,7 @@ import { useAppDispatch, useAppSelector } from "@/app/hooks"
 import { logout } from "@/features/auth/authSlice"
 import {
   Sidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarGroupContent,
-  SidebarGroupLabel, SidebarHeader, SidebarMenu, SidebarMenuButton,
+  SidebarHeader, SidebarMenu, SidebarMenuButton,
   SidebarMenuItem, SidebarRail,
 } from "@/components/ui/sidebar"
 

@@ -29,3 +29,15 @@ export function userFromToken(token: string | null): User | null {
     return null // malformed or invalid token
   }
 }
+
+export function getTokenExpiry(token: string | null): number | null {
+  if (!token) return null
+  try {
+    const payload = token.split(".")[1]
+    const json = atob(payload.replace(/-/g, "+").replace(/_/g, "/"))
+    const { exp } = JSON.parse(json)
+    return typeof exp === "number" ? exp * 1000 : null   // milliseconds
+  } catch {
+    return null
+  }
+}
