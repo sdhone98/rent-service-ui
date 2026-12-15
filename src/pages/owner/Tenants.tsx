@@ -66,10 +66,7 @@ export default function TenantsView() {
           searchPlaceholder="Search by name, phone, email, address..."
           emptyMessage="No tenants yet. Click “Add Tenant” to create one."
         />
-
       </div>
-
-
     </Page >
   )
 }

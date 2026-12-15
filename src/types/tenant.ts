@@ -88,3 +88,16 @@ export interface AllotmentMasterDetails {
     total_rent: number
   }
 }
+
+
+export interface TransactionsDetails {
+  id: number
+  room_map: number
+  amount: number
+  payment_mode: string
+  comment?: string
+  payment_ts: string
+  ts: string
+  is_rent: boolean
+  room_details: AllotmentMasterDetails
+}

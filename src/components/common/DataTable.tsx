@@ -60,7 +60,6 @@ export default function DataTable<T>({
           className="max-w-sm"
         />
       )}
-
       <div className="rounded-lg border">
         <Table>
           <TableHeader>
