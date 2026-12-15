@@ -40,6 +40,8 @@ export const loginUser = createAsyncThunk<
     const user: User = { ...data.user, role }
     tokenStorage.setTokens(data.access, data.refresh)
     tokenStorage.setUser(user)
+    tokenStorage.touchActivity()
+    
     return user
   } catch (err) {
     return rejectWithValue(getErrorMessage(err, "Invalid username or password"))
