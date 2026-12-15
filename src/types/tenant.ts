@@ -1,21 +1,21 @@
 export interface UserDetails {
-    f_name: string
-    m_name?: string
-    l_name: string
-    role: string
+  f_name: string
+  m_name?: string
+  l_name: string
+  role: string
 }
 
 export interface ContactDetails {
-    email: string
-    phn_no: string
-    alt_phn_no?: string
-    wa_no: string
+  email: string
+  phn_no: string
+  alt_phn_no?: string
+  wa_no: string
 }
 
 export interface AddressDetails {
-    old_add: string
-    ct: string
-    pn_code: string
+  old_add: string
+  ct: string
+  pn_code: string
 }
 
 
@@ -53,4 +53,38 @@ export interface RoomMasterDetails {
   build_name: string
   area: number
   layout: number
+}
+
+export interface AllotmentMasterDetails {
+  id: number
+  room: number
+  start_date: number
+  end_date: string
+  actual_end_date?: string
+  is_active: boolean
+  person_details: {
+    name: string
+  }
+  room_details: {
+    id: number
+    room_no: number
+    flr_no: number
+    build_name: string
+  }
+  allotment_extra?: {
+    id: number
+    agg_available: boolean
+    is_painted: boolean
+    is_water_tank: boolean
+    is_grill: boolean
+    is_ele_bill_clear: boolean
+    desc: string
+  }
+  rental_detail?: {
+    id: number
+    deposit: number
+    rent: number
+    maintenance: number
+    total_rent: number
+  }
 }

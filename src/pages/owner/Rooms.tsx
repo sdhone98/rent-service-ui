@@ -6,13 +6,14 @@ import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select"
 import { useState } from "react";
 import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
-import RoomMasterTabView from "./RoomMasterTabView";
+import RoomMasterTabView from "./RoomsView/RoomMasterTabView";
+import AllotmentTabView from "./RoomsView/AllotmentTabView";
 
 export default function RoomsView() {
 
   const [unAllocatedRooms, setUnAllocatedRooms] = useState<boolean>(false)
   const [selectedBuilding, setSelectedBuilding] = useState<string>("All")
-  const [selectedTab, setSelectedTab] = useState<string>("masterDataTab")
+  const [selectedTab, setSelectedTab] = useState<number>(1)
   return (
     <Page title="Rooms View" actions={
       <>
@@ -30,8 +31,8 @@ export default function RoomsView() {
         <div className="w-full h-fit flex items-center content-around gap-2">
           <Tabs defaultValue={selectedTab} value={selectedTab} onValueChange={setSelectedTab} className="w-[400px] flex-1">
             <TabsList>
-              <TabsTrigger value="masterDataTab">Master Data</TabsTrigger>
-              <TabsTrigger value="allotmentTab">Allotment</TabsTrigger>
+              <TabsTrigger value={1}>Master Data</TabsTrigger>
+              <TabsTrigger value={2}>Allotment</TabsTrigger>
             </TabsList>
           </Tabs>
           <div className="flex p-1 gap-4 items-center justify-center">
@@ -61,10 +62,16 @@ export default function RoomsView() {
           </div>
 
         </div>
-        <RoomMasterTabView
-        buildingName={selectedBuilding}
-        showFreeRooms={unAllocatedRooms}
-         />
+        {
+          selectedTab === 1 ?
+            <RoomMasterTabView
+              buildingName={selectedBuilding}
+              showFreeRooms={unAllocatedRooms}
+            /> : <AllotmentTabView
+              buildingName={selectedBuilding}
+              showFreeRooms={unAllocatedRooms}
+            />
+        }
       </div>
     </Page>
   )
