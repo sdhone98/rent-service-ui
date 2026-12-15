@@ -1,4 +1,5 @@
 import type { Column } from "@/components/common/DataTable"
+import { Separator } from "@/components/ui/separator"
 import type { TenantAllDetails } from "@/types/tenant"
 
 const formatDate = (iso: string) =>
@@ -51,16 +52,25 @@ export const tenantColumns: Column<TenantAllDetails>[] = [
             ) : dash,
     },
     {
-        header: "ST | CT | PN",
-        searchText: (t) => `${t.address?.ct ?? ""} ${t.address?.st ?? ""} ${t.address?.pn_code ?? ""}`,
+        header: "ST | CT",
+        searchText: (t) => `${t.address?.ct ?? ""} ${t.address?.st ?? ""}`,
         className: "min-w-56",
         cell: (t) =>
             t.address ? (
                 <div className="text-sm">
-                    <div>{t.address.st}</div>
-                    <div>{t.address.ct}</div>
-                    <div>{t.address.pn_code}</div>
 
+                    {t.address.st}, {t.address.ct}
+                </div>
+            ) : dash,
+    },
+    {
+        header: "PN",
+        searchText: (t) => `${t.address?.pn_code ?? ""}`,
+        className: "min-w-56",
+        cell: (t) =>
+            t.address?.pn_code ? (
+                <div className="text-sm">
+                    {t.address?.pn_code}
                 </div>
             ) : dash,
     },

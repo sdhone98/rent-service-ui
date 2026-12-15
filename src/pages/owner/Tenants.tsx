@@ -52,8 +52,8 @@ export default function TenantsView() {
 
     }>
       <div className="flex-col h-64 items-center justify-center rounded-lg text-muted-foreground">
-        <div className="flex items-center justify-self-end space-x-2">
-          <Switch id="airplane-mode" size="sm"
+        <div className="flex h-9 items-center justify-self-end gap-2">
+          <Switch id="airplane-mode" size="default"
             checked={includeInActiveTenants}
             onCheckedChange={setIncludeInActiveTenants} />
           <Label htmlFor="airplane-mode">Include In-Active Tenants</Label>

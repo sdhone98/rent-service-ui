@@ -13,7 +13,6 @@ import { useEffect, useState } from "react";
 
 export default function TransactionsView() {
   const [loading, setLoading] = useState(false)
-  const [unAllocatedRooms, setUnAllocatedRooms] = useState<boolean>(false)
   const [selectedBuilding, setSelectedBuilding] = useState<string>("All")
   const [allTransactions, setAllTransactions] = useState<TransactionsDetails[]>([])
 
@@ -50,7 +49,7 @@ export default function TransactionsView() {
       </Button>
     }>
       <div>
-        <div className="flex p-2 justify-end">
+        <div className="flex justify-end">
           <NativeSelect
             id="building"
             value={selectedBuilding}

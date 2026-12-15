@@ -16,7 +16,7 @@ export default function RoomsView() {
   const [selectedTab, setSelectedTab] = useState<number>(1)
   return (
     <Page title="Rooms View" actions={
-      <>
+      <div className="flex gap-1">
         <Button onClick={() => console.log("add")}>
           <Plus />
           Master
@@ -25,17 +25,17 @@ export default function RoomsView() {
           <Plus />
           Allotment
         </Button>
-      </>
+      </div>
     }>
-      <div className="flex-col h-64 justify-center rounded-lg text-muted-foreground">
-        <div className="w-full h-fit flex items-center content-around gap-2">
+      <div className="flex-col justify-center rounded-lg text-muted-foreground space-y-2">
+        <div className="w-full h-9 flex items-center content-around">
           <Tabs defaultValue={selectedTab} value={selectedTab} onValueChange={setSelectedTab} className="w-[400px] flex-1">
             <TabsList>
               <TabsTrigger value={1}>Master Data</TabsTrigger>
               <TabsTrigger value={2}>Allotment</TabsTrigger>
             </TabsList>
           </Tabs>
-          <div className="flex p-1 gap-4 items-center justify-center">
+          <div className="flex gap-4 items-center justify-center">
             <div className="flex gap-2 items-center">
               <Label htmlFor="wa-same" className="text-sm font-medium">
                 Allocated
