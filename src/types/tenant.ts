@@ -55,6 +55,11 @@ export interface RoomMasterDetails {
   layout: number
 }
 
+export interface RoomAllotmentInputDetails {
+  person: number
+  start_date: string
+}
+
 export interface AllotmentMasterDetails {
   id: number
   room: number
@@ -88,7 +93,6 @@ export interface AllotmentMasterDetails {
     total_rent: number
   }
 }
-
 
 export interface TransactionsDetails {
   id: number

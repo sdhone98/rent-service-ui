@@ -20,7 +20,7 @@ export default function RoomsView() {
   return (
     <Page title="Rooms View" actions={
       <div className="flex gap-1">
-        <Button onClick={() => navigate("/owner/rooms/add", { replace: true })}>
+        <Button onClick={() => navigate("/owner/rooms/temp/add", { replace: true })}>
           <Plus />
           Master
         </Button>

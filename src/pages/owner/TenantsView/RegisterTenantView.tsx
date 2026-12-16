@@ -9,9 +9,9 @@ import {
   updateTenantUser,
 } from "@/features/tenants/tenantApi"
 import type { AddressDetails, ContactDetails, UserDetails } from "@/types/tenant"
-import UserDetailsStep from "@/components/owner/UserDetailsStep"
-import ContactDetailsStep from "@/components/owner/ContactDetailsStep"
-import AddressDetailsStep from "@/components/owner/AddressDetailsStep"
+import UserDetailsStep from "@/components/owner/TenantRegistration/UserDetailsStep"
+import ContactDetailsStep from "@/components/owner/TenantRegistration/ContactDetailsStep"
+import AddressDetailsStep from "@/components/owner/TenantRegistration/AddressDetailsStep"
 import { notify, notifyApiError } from "@/lib/notify"
 
 const steps = ["User details", "Contact details", "Address details"]

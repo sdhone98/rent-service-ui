@@ -12,8 +12,8 @@ import Transactions from "@/pages/owner/Transactions"
 import AppSidebar from "@/components/common/AppSidebar"
 import { ownerNav, tenantNav } from "./navigation"
 import RegisterTenantView from "@/pages/owner/TenantsView/RegisterTenantView"
-import AddRoomsMasterDataView from "@/pages/owner/RoomsView/addRoomsMasterDataView"
 import Sample from "@/pages/Sample"
+import TempAddRoomsMasterDataView from "@/pages/owner/RoomsView/TempAddRoomsMasterDataView"
 
 export const router = createBrowserRouter([
   { path: "/", element: <Home /> },
@@ -35,7 +35,7 @@ export const router = createBrowserRouter([
           { path: "/owner/tenants", element: <Tenants /> },
           { path: "/owner/tenants/add", element: <RegisterTenantView /> },
           { path: "/owner/rooms", element: <Rooms /> },
-          { path: "/owner/rooms/add", element: <AddRoomsMasterDataView /> },
+          { path: "/owner/rooms/temp/add", element: <TempAddRoomsMasterDataView /> },
           { path: "/owner/transactions", element: <Transactions /> },
           { path: "/owner/sample", element: <Sample /> },
         ],
