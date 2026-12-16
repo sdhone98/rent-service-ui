@@ -8,8 +8,11 @@ import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
 import RoomMasterTabView from "./RoomsView/RoomMasterTabView";
 import AllotmentTabView from "./RoomsView/AllotmentTabView";
+import { useNavigate } from "react-router-dom";
 
 export default function RoomsView() {
+
+  const navigate = useNavigate()
 
   const [unAllocatedRooms, setUnAllocatedRooms] = useState<boolean>(false)
   const [selectedBuilding, setSelectedBuilding] = useState<string>("All")
@@ -17,7 +20,7 @@ export default function RoomsView() {
   return (
     <Page title="Rooms View" actions={
       <div className="flex gap-1">
-        <Button onClick={() => console.log("add")}>
+        <Button onClick={() => navigate("/owner/rooms/add", { replace: true })}>
           <Plus />
           Master
         </Button>

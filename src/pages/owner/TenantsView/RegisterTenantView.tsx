@@ -16,7 +16,7 @@ import { notify, notifyApiError } from "@/lib/notify"
 
 const steps = ["User details", "Contact details", "Address details"]
 
-export default function AddTenant() {
+export default function RegisterTenantView() {
   const navigate = useNavigate()
   const [step, setStep] = useState(0)
   const [tenantId, setTenantId] = useState<number | null>(null)
