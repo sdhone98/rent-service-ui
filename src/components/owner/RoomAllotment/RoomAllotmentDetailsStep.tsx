@@ -34,34 +34,38 @@ export default function AllotmentDetailsStep({
     return (
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
             <FormField label="Room" htmlFor="room" error={errors.room?.message}>
-                <DropDown
-                    id="room"
-                    options={rooms}
-                    disabled={optionsLoading}
-                    placeholder={optionsLoading ? "Loading rooms..." : "Select a room"}
-                    className="w-full"
-                    {...register("room", { required: "Room is required", valueAsNumber: true })}
-                />
-            </FormField>
-            <FormField label="Room" htmlFor="room" error={errors.room?.message}>
-                <DropDown
-                    id="room"
-                    options={rooms}
-                    disabled={optionsLoading}
-                    placeholder={optionsLoading ? "Loading rooms..." : "Select a room"}
-                    className="w-full"
-                    {...register("room", { required: "Room is required", valueAsNumber: true })}
+                <Controller
+                    name="room"
+                    control={control}
+                    rules={{ required: "Room is required" }}
+                    render={({ field }) => (
+                        <DropDown
+                            id="room"
+                            options={rooms}
+                            value={field.value ?? null}
+                            onChange={field.onChange}
+                            placeholder={optionsLoading ? "Loading rooms..." : "Select a room"}
+                            disabled={optionsLoading}
+                        />
+                    )}
                 />
             </FormField>
 
             <FormField label="Tenant" htmlFor="person" error={errors.person?.message}>
-                <DropDown
-                    id="person"
-                    options={persons}
-                    disabled={optionsLoading}
-                    placeholder={optionsLoading ? "Loading tenants..." : "Select a tenant"}
-                    className="w-full"
-                    {...register("person", { required: "Tenant is required", valueAsNumber: true })}
+                <Controller
+                    name="person"
+                    control={control}
+                    rules={{ required: "Tenant is required" }}
+                    render={({ field }) => (
+                        <DropDown
+                            id="person"
+                            options={persons}
+                            value={field.value ?? null}
+                            onChange={field.onChange}
+                            placeholder={optionsLoading ? "Loading tenants..." : "Select a tenant"}
+                            disabled={optionsLoading}
+                        />
+                    )}
                 />
             </FormField>
 

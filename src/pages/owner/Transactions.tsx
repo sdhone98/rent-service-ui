@@ -1,4 +1,6 @@
+import type { RootState } from "@/app/store";
 import DataTable from "@/components/common/DataTable";
+import DropDown from "@/components/common/DropDown";
 import Page from "@/components/common/Page";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
@@ -10,12 +12,16 @@ import { notifyApiError } from "@/lib/notify";
 import type { TransactionsDetails } from "@/types/tenant";
 import { Plus } from "lucide-react";
 import { useEffect, useState } from "react";
+import { useSelector } from "react-redux";
 
 export default function TransactionsView() {
   const [loading, setLoading] = useState(false)
   const [selectedBuilding, setSelectedBuilding] = useState<string>("All")
   const [allTransactions, setAllTransactions] = useState<TransactionsDetails[]>([])
 
+  const buildingNamesList = useSelector(
+    (state: RootState) => state.buildings
+  )
   useEffect(() => {
     let cancelled = false
 
@@ -50,17 +56,19 @@ export default function TransactionsView() {
     }>
       <div>
         <div className="flex justify-end">
-          <NativeSelect
-            id="building"
+          <DropDown
+            placeholder="Select Building"
+            options={[
+              { label: "All", value: "All" },
+              ...buildingNamesList.data.map((n) => ({
+                label: n,
+                value: n,
+              })),
+            ]}
             value={selectedBuilding}
-            onChange={(e) => setSelectedBuilding(e.target.value)}
-            className="flex selfh-9 rounded-md border-input bg-transparent text-sm"
-          >
-            <NativeSelectOption value="">Select Building</NativeSelectOption>
-            <NativeSelectOption value="All">All</NativeSelectOption>
-            <NativeSelectOption value="Abhishek Apartment">Abhishek Apartment</NativeSelectOption>
-            <NativeSelectOption value="Vaman Nivas">Vaman Nivas</NativeSelectOption>
-          </NativeSelect>
+            onChange={(value, option) => setSelectedBuilding(String(value))}
+            className="w-full max-w-58"
+          />
         </div>
 
         <DataTable
