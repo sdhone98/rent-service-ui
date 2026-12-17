@@ -31,7 +31,7 @@ export default function RoomsView() {
           <Plus />
           Master
         </Button>
-        <Button onClick={() => navigate("/owner/rooms/temp/add", { replace: true })}>
+        <Button onClick={() => navigate("/owner/rooms/allotment/add", { replace: true })}>
           <Plus />
           Allotment
         </Button>
