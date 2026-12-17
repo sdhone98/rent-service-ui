@@ -22,4 +22,5 @@ export interface RentalDetails {
 export interface Room {
   id: number
   room_no: string
+  build_name: string
 }

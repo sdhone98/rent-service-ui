@@ -2,7 +2,7 @@ import { Controller, useForm } from "react-hook-form"
 import FormField from "@/components/common/FormField"
 import StepActions from "@/components/common/StepActions"
 import type { AllotmentDetails } from "@/types/allotment"
-import DropDown from "@/components/common/DropDown"
+import DropDown, { type Option } from "@/components/common/DropDown"
 import { DatePicker } from "@/components/common/DatePicker"
 import { format, parse } from "date-fns"
 
@@ -29,10 +29,30 @@ export default function AllotmentDetailsStep({
         formState: { errors, isSubmitting },
     } = useForm<AllotmentDetails>({ defaultValues })
 
-    
+
     return (
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-            <div className="flex">
+            <div className="flex w-full">
+                <FormField label="Room" htmlFor="room" error={errors.room?.message}>
+                    <DropDown
+                        id="room"
+                        options={rooms}
+                        disabled={optionsLoading}
+                        placeholder={optionsLoading ? "Loading rooms..." : "Select a room"}
+                        className="w-full"
+                        {...register("room", { required: "Room is required", valueAsNumber: true })}
+                    />
+                </FormField>
+                                <FormField label="Room" htmlFor="room" error={errors.room?.message}>
+                    <DropDown
+                        id="room"
+                        options={rooms}
+                        disabled={optionsLoading}
+                        placeholder={optionsLoading ? "Loading rooms..." : "Select a room"}
+                        className="w-full"
+                        {...register("room", { required: "Room is required", valueAsNumber: true })}
+                    />
+                </FormField>
             </div>
             <FormField label="Room" htmlFor="room" error={errors.room?.message}>
                 <DropDown
@@ -40,6 +60,7 @@ export default function AllotmentDetailsStep({
                     options={rooms}
                     disabled={optionsLoading}
                     placeholder={optionsLoading ? "Loading rooms..." : "Select a room"}
+                    className="w-full"
                     {...register("room", { required: "Room is required", valueAsNumber: true })}
                 />
             </FormField>
@@ -50,6 +71,7 @@ export default function AllotmentDetailsStep({
                     options={persons}
                     disabled={optionsLoading}
                     placeholder={optionsLoading ? "Loading tenants..." : "Select a tenant"}
+                    className="w-full"
                     {...register("person", { required: "Tenant is required", valueAsNumber: true })}
                 />
             </FormField>
