@@ -1,60 +1,37 @@
-import {
-    Select,
-    SelectContent,
-    SelectGroup,
-    SelectItem,
-    SelectLabel,
-    SelectTrigger,
-    SelectValue,
-} from "@/components/ui/select"
+import { cn } from "cn"
+import type { ComponentProps } from "react"
 
-interface DropDownItemProps {
+export interface Option {
+    value: number | string
     label: string
-    value: string
 }
-
-interface DropDownProps {
-    label: string
-    data: DropDownItemProps[]
-    value: string
-    onChange?: (value: string) => void
+interface SelectFieldProps extends ComponentProps<"select"> {
+    options: Option[]
     placeholder?: string
-    disabled?: boolean
 }
 
 export default function DropDown({
-    label,
-    data,
-    value,
-    onChange,
-    placeholder = "Select an option",
-    disabled = false,
-}: DropDownProps) {
+    options,
+    placeholder = "Select...",
+    className,
+    ...props
+}: SelectFieldProps) {
     return (
-        <Select
-            onValueChange={(val) => {
-                if (val !== null) {
-                    onChange?.(val)
-                }
-            }}
-
-            value={value}
-            // onValueChange={onChange}
-            disabled={disabled}
+        <select
+            className={cn(
+                "h-9 w-full rounded-md border border-input bg-background px-3 text-sm outline-none",
+                "focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50",
+                "disabled:cursor-not-allowed disabled:opacity-50",
+                className
+            )}
+            {...props}
         >
-            <SelectTrigger className="w-full max-w-48">
-                <SelectValue placeholder={placeholder} />
-            </SelectTrigger>
-            <SelectContent>
-                <SelectGroup>
-                    <SelectLabel>{label}</SelectLabel>
-                    {data.map((item) => (
-                        <SelectItem key={item.value} value={item.value}>
-                            {item.label}
-                        </SelectItem>
-                    ))}
-                </SelectGroup>
-            </SelectContent>
-        </Select>
+            <option value="">{placeholder}</option>
+            {options.map((o) => (
+                <option key={o.value} value={o.value}>
+                    {o.label}
+                </option>
+            ))}
+        </select>
     )
 }

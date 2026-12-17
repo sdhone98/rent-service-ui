@@ -13,7 +13,7 @@ import AppSidebar from "@/components/common/AppSidebar"
 import { ownerNav, tenantNav } from "./navigation"
 import RegisterTenantView from "@/pages/owner/TenantsView/RegisterTenantView"
 import Sample from "@/pages/Sample"
-import TempAddRoomsMasterDataView from "@/pages/owner/RoomsView/TempAddRoomsMasterDataView"
+import TempAddRoomsMasterDataView from "@/pages/owner/RoomsView/AddAllotment"
 
 export const router = createBrowserRouter([
   { path: "/", element: <Home /> },

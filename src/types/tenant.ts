@@ -56,6 +56,7 @@ export interface RoomMasterDetails {
 }
 
 export interface RoomAllotmentInputDetails {
+  room: number
   person: number
   start_date: string
 }

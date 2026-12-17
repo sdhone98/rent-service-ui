@@ -1,139 +1,76 @@
-import DropDown from "@/components/common/DropDown"
+import { Controller, useForm } from "react-hook-form"
 import FormField from "@/components/common/FormField"
-import { Input } from "@/components/ui/input"
-import { Label } from "@/components/ui/label"
-import { api } from "@/lib/api"
-import { notifyApiError } from "@/lib/notify"
-import type { RoomAllotmentInputDetails, RoomMasterDetails } from "@/types/tenant"
-import { useEffect, useState } from "react"
-import { useForm } from "react-hook-form"
+import StepActions from "@/components/common/StepActions"
+import type { AllotmentDetails } from "@/types/allotment"
+import DropDown from "@/components/common/DropDown"
+import { DatePicker } from "@/components/common/DatePicker"
+import { format, parse } from "date-fns"
 
 interface Props {
-    defaultValues: Partial<RoomAllotmentInputDetails>
-    onSubmit: (values: RoomAllotmentInputDetails) => Promise<void>
+    defaultValues: Partial<AllotmentDetails>
+    rooms: Option[]
+    persons: Option[]
+    optionsLoading?: boolean
+    onSubmit: (values: AllotmentDetails) => Promise<void>
     onBack?: () => void
     submitLabel?: string
 }
-export default function RoomAllotmentDetailsStep({ defaultValues, onSubmit, submitLabel }: Props) {
-    const [loading, setLoading] = useState(false)
-    const [tenantsList, setTenantsList] = useState([])
-    const [roomsMasterData, setRoomsMasterData] = useState<RoomMasterDetails[]>([])
-    const [selectedRoom, setSelectedRoom] = useState("")
+
+const toDate = (s?: string) => (s ? parse(s, "yyyy-MM-dd", new Date()) : undefined)
+const toApiString = (d?: Date) => (d ? format(d, "yyyy-MM-dd") : "")
+
+export default function AllotmentDetailsStep({
+    defaultValues, rooms, persons, optionsLoading, onSubmit, onBack, submitLabel,
+}: Props) {
     const {
         register,
+        control,
         handleSubmit,
         formState: { errors, isSubmitting },
-    } = useForm<RoomAllotmentInputDetails>({ defaultValues })
-    const [selectedBuilding, setSelectedBuilding] = useState("")
-    const [unAllocatedRooms, setUnAllocatedRooms] = useState<boolean>(false)
+    } = useForm<AllotmentDetails>({ defaultValues })
 
-
-
-
-    const items = [
-        { label: "Abhishek Apartment", value: "Abhishek Apartment" },
-        { label: "Vaman Nivas", value: "Vaman Nivas" }
-    ]
-
-
-    // GET ROOMS
-    useEffect(() => {
-        let cancelled = false
-
-        async function load() {
-            try {
-                setLoading(true)
-                // showLoader:false → the table's own skeleton is the loading state
-                const res = await api.get<RoomMasterDetails[]>("/worker/room-master/", {
-                    params: {
-                        free_rooms: unAllocatedRooms,
-                        ...(selectedBuilding !== "All" && {
-                            build_name: selectedBuilding.toUpperCase()
-                        })
-                    },
-                    showLoader: false
-                })
-                if (!cancelled) setRoomsMasterData(res.data)
-            } catch (err) {
-                if (!cancelled) notifyApiError(err, "Could not load tenants")
-            } finally {
-                if (!cancelled) setLoading(false)
-            }
-        }
-
-        load()
-        return () => { cancelled = true }
-    }, [selectedBuilding])
-
-
-
-
-
+    
     return (
-
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
             <div className="flex">
-                <Label>
-                    Select Tenant
-                </Label>
             </div>
-            <div className="flex gap-2">
+            <FormField label="Room" htmlFor="room" error={errors.room?.message}>
                 <DropDown
-                    placeholder="Select Building"
-                    label="Choose Building"
-                    value={selectedBuilding}
-                    onChange={
-                        (item) => {
-                            setSelectedBuilding(item),
-                                setSelectedRoom("")
-                        }
-                    }
-                    data={items}
+                    id="room"
+                    options={rooms}
+                    disabled={optionsLoading}
+                    placeholder={optionsLoading ? "Loading rooms..." : "Select a room"}
+                    {...register("room", { required: "Room is required", valueAsNumber: true })}
                 />
+            </FormField>
 
+            <FormField label="Tenant" htmlFor="person" error={errors.person?.message}>
                 <DropDown
-                    placeholder="Select Room"
-                    label="Choose Room"
-                    value={selectedRoom}
-                    onChange={setSelectedRoom}
-                    data={
-                        roomsMasterData.map((items) => (
-                            {
-                                label: String(items.room_no),
-                                value: String(items.id)
-                            }
-                        )
-                        )
-                    }
+                    id="person"
+                    options={persons}
+                    disabled={optionsLoading}
+                    placeholder={optionsLoading ? "Loading tenants..." : "Select a tenant"}
+                    {...register("person", { required: "Tenant is required", valueAsNumber: true })}
                 />
-            </div>
-
-            <FormField label="first name" htmlFor="f_name" error={errors.person?.message}>
-                <Input id="f_name" {...register("person", { required: "Tenant is required" })} />
-            </FormField>
-            {/* <FormField label="first name" htmlFor="f_name" error={errors.f_name?.message}>
-                <Input id="f_name" {...register("f_name", { required: "First name is required" })} />
-            </FormField>
-            <FormField label="middle name" htmlFor="m_name" error={errors.m_name?.message}>
-                <Input id="m_name" {...register("m_name", { required: "Middle name is required" })} />
-            </FormField>
-            <FormField label="last name" htmlFor="l_name" error={errors.l_name?.message}>
-                <Input id="l_name" {...register("l_name", { required: "Last name is required" })} />
             </FormField>
 
-            <FormField label="Role" htmlFor="role" error={errors.role?.message}>
-                <NativeSelect
-                    id="role"
-                    className="h-9 w-full rounded-md border-input bg-transparent text-sm"
-                    {...register("role", { required: "role is required" })}
-                >
-                    <NativeSelectOption value="">Select role</NativeSelectOption>
-                    <NativeSelectOption value="TENANT">Tenant</NativeSelectOption>
-                </NativeSelect>
+            <FormField label="Start date" htmlFor="start_date" error={errors.start_date?.message}>
+                <Controller
+                    name="start_date"
+                    control={control}
+                    rules={{ required: "Start date is required" }}
+                    render={({ field }) => (
+                        <DatePicker
+                            id="start_date"
+                            value={toDate(field.value)}
+                            onChange={(d) => field.onChange(toApiString(d))}
+                            placeholder="Select start date"
+                        />
+                    )}
+                />
             </FormField>
 
-            <StepActions submitLabel={submitLabel} loading={isSubmitting} /> */}
+            <StepActions onBack={onBack} submitLabel={submitLabel} loading={isSubmitting} />
         </form>
-
     )
 }

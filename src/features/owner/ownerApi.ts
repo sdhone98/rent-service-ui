@@ -1,7 +1,18 @@
 import { api } from "@/lib/api";
+import type { AllotmentDetails, AllotmentExtraDetails, RentalDetails } from "@/types/allotment";
 import type { RoomAllotmentInputDetails } from "@/types/tenant";
 
 export async function createAllotment(id: number, payload: RoomAllotmentInputDetails) {
     const res = await api.post<{ id: number }>(`/worker/room-master/${id}/room-allotments/`, payload)
     return { id: res.data.id, message: res.message }
 }
+// If the owner goes back to step 1 and edits, update instead of creating a duplicate
+export const updateAllotment = (id: number, payload: AllotmentDetails) =>
+    api.patch(`/worker/`, payload)
+
+// Steps 2 and 3 save against the id from step 1
+export const saveExtraDetails = (id: number, payload: AllotmentExtraDetails) =>
+    api.post(`/worker/room-master/room-allotments/${id}/extra/`, payload)
+
+export const saveRentalDetails = (id: number, payload: RentalDetails) =>
+    api.post(`/worker/room-master/room-allotments/${id}/rental-details/`, payload)
