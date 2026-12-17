@@ -19,6 +19,7 @@ interface Props {
 const toDate = (s?: string) => (s ? parse(s, "yyyy-MM-dd", new Date()) : undefined)
 const toApiString = (d?: Date) => (d ? format(d, "yyyy-MM-dd") : "")
 
+
 export default function AllotmentDetailsStep({
     defaultValues, rooms, persons, optionsLoading, onSubmit, onBack, submitLabel,
 }: Props) {
@@ -32,28 +33,16 @@ export default function AllotmentDetailsStep({
 
     return (
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-            <div className="flex w-full">
-                <FormField label="Room" htmlFor="room" error={errors.room?.message}>
-                    <DropDown
-                        id="room"
-                        options={rooms}
-                        disabled={optionsLoading}
-                        placeholder={optionsLoading ? "Loading rooms..." : "Select a room"}
-                        className="w-full"
-                        {...register("room", { required: "Room is required", valueAsNumber: true })}
-                    />
-                </FormField>
-                                <FormField label="Room" htmlFor="room" error={errors.room?.message}>
-                    <DropDown
-                        id="room"
-                        options={rooms}
-                        disabled={optionsLoading}
-                        placeholder={optionsLoading ? "Loading rooms..." : "Select a room"}
-                        className="w-full"
-                        {...register("room", { required: "Room is required", valueAsNumber: true })}
-                    />
-                </FormField>
-            </div>
+            <FormField label="Room" htmlFor="room" error={errors.room?.message}>
+                <DropDown
+                    id="room"
+                    options={rooms}
+                    disabled={optionsLoading}
+                    placeholder={optionsLoading ? "Loading rooms..." : "Select a room"}
+                    className="w-full"
+                    {...register("room", { required: "Room is required", valueAsNumber: true })}
+                />
+            </FormField>
             <FormField label="Room" htmlFor="room" error={errors.room?.message}>
                 <DropDown
                     id="room"

@@ -6,11 +6,11 @@ const dash = <span className="text-muted-foreground">—</span>
 export const allotmentDataColumns: Column<AllotmentMasterDetails>[] = [
     {
         header: "Room | Building",
-        searchText: (t) => `${t.room} ${t.room_details?.build_name}`,
+        searchText: (t) => `${t.room_details.room_no} ${t.room_details?.build_name}`,
         cell: (t) => (
-            t.room || t.room_details?.build_name ? (
+            t.room_details.room_no || t.room_details?.build_name ? (
                 <div>
-                    <div className="font-medium">{t.room} - {t.room_details?.build_name}</div>
+                    <div className="font-medium">{t.room_details?.build_name} - {t.room_details.room_no}</div>
                 </div>
             ) : dash
         ),
@@ -30,7 +30,7 @@ export const allotmentDataColumns: Column<AllotmentMasterDetails>[] = [
         cell: (t) => (
             t.start_date || t.end_date ? (
                 <div>
-                    <div className="font-medium">{t.start_date} to {t.end_date}</div>
+                    <div className="font-medium">{t.start_date} <span className="font-bold"> - </span> {t.end_date}</div>
                 </div>
             ) : dash
         ),
