@@ -2,6 +2,7 @@ import { api } from "@/lib/api";
 import type { AllotmentDetails, AllotmentExtraDetails, RentalDetails } from "@/types/allotment";
 import type { MeterInputDetails, RoomMasterInputDetails } from "@/types/roomMaster";
 import type { RoomAllotmentInputDetails } from "@/types/tenant";
+import type { TransactionInputDetails } from "@/types/transactions";
 
 
 export async function createRoomMaster(payload: RoomMasterInputDetails) {
@@ -25,3 +26,6 @@ export const saveExtraDetails = (id: number, payload: AllotmentExtraDetails) =>
 
 export const saveRentalDetails = (id: number, payload: RentalDetails) =>
     api.post(`/worker/room-master/room-allotments/${id}/rental-details/`, payload)
+
+export const saveTransactionDetails = (id: number, payload: TransactionInputDetails) =>
+    api.post(`/worker/room-master/room-allotments/${id}/transaction/`, payload)

@@ -125,7 +125,7 @@ useEffect(() => {
   const goBack = () => setStep((s) => s - 1)
 
   return (
-    <Page title="Allot Room">
+    <Page title="Allotment Room">
       <Stepper steps={steps} current={step} className="mb-8" />
 
       <div className="max-w-2xl rounded-lg border p-6">

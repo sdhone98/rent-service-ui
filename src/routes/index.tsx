@@ -15,6 +15,7 @@ import AddRoomMasterDataView from "@/pages/owner/RoomsView/AddRoomMasterDataView
 import RegisterTenantView from "@/pages/owner/TenantsView/RegisterTenantView"
 import Sample from "@/pages/Sample"
 import AddAllotment from "@/pages/owner/RoomsView/AddAllotment"
+import CreateTransactionView from "@/pages/owner/TransactionView/CreateTransactionView"
 
 export const router = createBrowserRouter([
   { path: "/", element: <Home /> },
@@ -39,6 +40,7 @@ export const router = createBrowserRouter([
           { path: "/owner/rooms/add", element: <AddRoomMasterDataView /> },
           { path: "/owner/rooms/allotment/add", element: <AddAllotment /> },
           { path: "/owner/transactions", element: <Transactions /> },
+          { path: "/owner/transactions/add", element: <CreateTransactionView /> },
           { path: "/owner/sample", element: <Sample /> },
         ],
       },

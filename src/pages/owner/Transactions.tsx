@@ -3,9 +3,6 @@ import DataTable from "@/components/common/DataTable";
 import DropDown from "@/components/common/DropDown";
 import Page from "@/components/common/Page";
 import { Button } from "@/components/ui/button";
-import { Label } from "@/components/ui/label";
-import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select";
-import { Switch } from "@/components/ui/switch";
 import { transactionsColumns } from "@/features/transactions/transactionsColumns";
 import { api } from "@/lib/api";
 import { notifyApiError } from "@/lib/notify";
@@ -13,8 +10,10 @@ import type { TransactionsDetails } from "@/types/tenant";
 import { Plus } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
+import { useNavigate } from "react-router-dom";
 
 export default function TransactionsView() {
+  const navigate = useNavigate()
   const [loading, setLoading] = useState(false)
   const [selectedBuilding, setSelectedBuilding] = useState<string>("All")
   const [allTransactions, setAllTransactions] = useState<TransactionsDetails[]>([])
@@ -49,7 +48,7 @@ export default function TransactionsView() {
   }, [selectedBuilding])
   return (
     <Page title="Transactions View" actions={
-      <Button onClick={() => console.log("add")}>
+      <Button onClick={() => navigate("/owner/transactions/add", { replace: true })}>
         <Plus />
         Create
       </Button>
