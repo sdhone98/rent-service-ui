@@ -51,7 +51,7 @@ export default function AllotmentExtraDetailsStep({ defaultValues, onSubmit, onB
             name={name}
             control={control}
             render={({ field }) => (
-              <div className="flex items-center justify-between rounded-md border p-3">
+              <div className="flex items-center justify-between rounded-full border p-3">
                 <Label htmlFor={name}>{label}</Label>
                 <Switch
                   id={name}

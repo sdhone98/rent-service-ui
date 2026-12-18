@@ -49,7 +49,6 @@ export default function AddAllotment() {
 
 useEffect(() => {
     let cancelled = false
-
     api
         .get<Room[]>("/worker/room-master/", {
             params: {
