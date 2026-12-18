@@ -23,7 +23,7 @@ export default function RegisterTenantView() {
   const [error, setError] = useState<string | null>(null)
 
   // Keeps what was typed so "Back" doesn't lose it
-  const [user, setUser] = useState<Partial<UserDetails>>({ role: "tenant" })
+  const [user, setUser] = useState<Partial<UserDetails>>({ role: "TENANT" })
   const [contact, setContact] = useState<Partial<ContactDetails>>({})
   const [address, setAddress] = useState<Partial<AddressDetails>>({})
 

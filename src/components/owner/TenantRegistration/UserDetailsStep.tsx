@@ -3,10 +3,6 @@ import FormField from "@/components/common/FormField"
 import StepActions from "@/components/common/StepActions"
 import { Input } from "@/components/ui/input"
 import type { UserDetails } from "@/types/tenant"
-import {
-    NativeSelect,
-    NativeSelectOption,
-} from "@/components/ui/native-select"
 
 interface Props {
     defaultValues: Partial<UserDetails>
@@ -33,18 +29,6 @@ export default function UserDetailsStep({ defaultValues, onSubmit, submitLabel }
             <FormField label="last name" htmlFor="l_name" error={errors.l_name?.message}>
                 <Input id="l_name" {...register("l_name", { required: "Last name is required" })} />
             </FormField>
-
-            <FormField label="Role" htmlFor="role" error={errors.role?.message}>
-                <NativeSelect
-                    id="role"
-                    className="h-9 w-full rounded-md border-input bg-transparent text-sm"
-                    {...register("role", { required: "role is required" })}
-                >
-                    <NativeSelectOption value="">Select role</NativeSelectOption>
-                    <NativeSelectOption value="TENANT">Tenant</NativeSelectOption>
-                </NativeSelect>
-            </FormField>
-
             <StepActions submitLabel={submitLabel} loading={isSubmitting} />
         </form>
     )

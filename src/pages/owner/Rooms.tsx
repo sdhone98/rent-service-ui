@@ -8,17 +8,25 @@ import { Label } from "@/components/ui/label";
 import RoomMasterTabView from "./RoomsView/RoomMasterTabView";
 import AllotmentTabView from "./RoomsView/AllotmentTabView";
 import { useNavigate } from "react-router-dom";
-import DropDown from "@/components/common/DropDown";
+import DropDown, { type Option } from "@/components/common/DropDown";
 import { useSelector } from "react-redux";
 import type { RootState } from "@/app/store";
+
+
 
 export default function RoomsView() {
 
   const navigate = useNavigate()
+  const {
+    buildingNames,
+    roomLayouts,
+    paymentModes,
+    roomStatus,
+  } = useSelector((state: RootState) => state.masterData.data)
 
-  const buildingNamesList = useSelector(
-    (state: RootState) => state.buildings
-  )
+  const buildingNameOptions: Option[] = buildingNames.map((name) => (
+    { label: name, value: name }
+  ))
 
 
   const [unAllocatedRooms, setUnAllocatedRooms] = useState<boolean>(false)
@@ -49,7 +57,7 @@ export default function RoomsView() {
           </Tabs>
           <div className="flex gap-4 items-center justify-center">
             <div className="flex gap-2 items-center">
-              <div className="flex items-center justify-between rounded-full border gap-2 h-9 py-2 px-3">
+              <div className="flex items-center justify-between rounded-full border gap-2 h-9 p-2 px-3">
 
                 <Switch
                   id="wa-same"
@@ -65,13 +73,7 @@ export default function RoomsView() {
             </div>
             <DropDown
               placeholder="Select Building"
-              options={[
-                { label: "All", value: "All" },
-                ...buildingNamesList.data.map((n) => ({
-                  label: n,
-                  value: n,
-                })),
-              ]}
+              options={buildingNameOptions}
               value={selectedBuilding}
               onChange={(value, option) => setSelectedBuilding(String(value))}
               className="w-full min-w-58"

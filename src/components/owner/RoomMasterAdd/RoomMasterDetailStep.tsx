@@ -26,12 +26,23 @@ export default function RoomMasterDetailStep({
         formState: { errors, isSubmitting },
     } = useForm<RoomMasterInputDetails>({ defaultValues })
 
-    const buildingNamesList = useSelector(
-        (state: RootState) => state.buildings
-    )
+    const {
+        buildingNames,
+        roomLayouts,
+        paymentModes,
+        roomStatus,
+    } = useSelector((state: RootState) => state.masterData.data)
 
-    const roomsLayoutData: string[] = ["1RK", "1BHK"]
+    const buildingNameOptions: Option[] = buildingNames
+        .filter((name) => name !== "ALL")
+        .map((name) => ({
+            label: name,
+            value: name
+        }))
 
+    const roomLayoutOptions: Option[] = roomLayouts.map((name) => (
+        { label: name, value: name }
+    ))
 
     return (
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
@@ -52,9 +63,7 @@ export default function RoomMasterDetailStep({
                     render={({ field }) => (
                         <DropDown
                             id="build_name"
-                            options={buildingNamesList.data.map((n) => ({
-                                label: n, value: n
-                            }))}
+                            options={buildingNameOptions}
                             value={field.value ?? null}
                             onChange={field.onChange}
                             placeholder="Select Building"
@@ -73,9 +82,7 @@ export default function RoomMasterDetailStep({
                     render={({ field }) => (
                         <DropDown
                             id="layout"
-                            options={roomsLayoutData.map((n) => ({
-                                label: n, value: n
-                            }))}
+                            options={roomLayoutOptions}
                             value={field.value ?? null}
                             onChange={field.onChange}
                             placeholder="Select Layout"

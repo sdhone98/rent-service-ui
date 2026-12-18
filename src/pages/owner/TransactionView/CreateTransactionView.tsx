@@ -15,6 +15,7 @@ import { Switch } from "@/components/ui/switch";
 import DropDown from "@/components/common/DropDown";
 import { saveTransactionDetails } from "@/features/owner/ownerApi";
 import { useNavigate } from "react-router-dom";
+import { Textarea } from "@/components/ui/textarea";
 
 
 const paymentMode = ["CASH", "CHEQUE", "UPI", "IMPS/NEFT"]
@@ -122,13 +123,12 @@ export default function CreateTransactionView() {
                         />
                     </FormField>
 
-
                     <Controller
                         key="is_rent"
                         name="is_rent"
                         control={control}
                         render={({ field }) => (
-                            <div className="flex items-center justify-between rounded-full border p-3 gap-2">
+                            <div className="flex items-center justify-between rounded-full border p-3 gap-2 h-9">
                                 <Label htmlFor="is_rent">turn on for Rent payment</Label>
                                 <Switch
                                     id="is_rent"
@@ -138,9 +138,6 @@ export default function CreateTransactionView() {
                             </div>
                         )}
                     />
-                    <FormField label="Comment" htmlFor="comment" error={errors.comment?.message}>
-                        <Input id="comment" type="text" {...register("comment")} />
-                    </FormField>
 
                     <FormField label="Payment Date" htmlFor="payment_ts" error={errors.payment_ts?.message}>
                         <Controller
@@ -155,6 +152,14 @@ export default function CreateTransactionView() {
                                     placeholder="Select start date"
                                 />
                             )}
+                        />
+                    </FormField>
+                    <FormField label="Comment" htmlFor="comment" error={errors.comment?.message}>
+                        <Textarea
+                            id="comment"
+                            rows={4}
+                            placeholder="comment"
+                            {...register("comment")}
                         />
                     </FormField>
                     <StepActions loading={isSubmitting} />

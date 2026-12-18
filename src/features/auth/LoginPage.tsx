@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { fetchBuildings } from "../common/buildingSlice"
+import { fetchMasterData } from "../common/masterDataSlice"
 
 export default function LoginPage() {
   const dispatch = useAppDispatch()
@@ -20,9 +20,7 @@ export default function LoginPage() {
     e.preventDefault()
     const res = await dispatch(loginUser({ username, password }))
     if (loginUser.fulfilled.match(res)) {
-
-      // Get Building Names
-      await dispatch(fetchBuildings()),
+      dispatch(fetchMasterData()),
         navigate(roleHome(res.payload.role),
           { replace: true })
     }

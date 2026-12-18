@@ -1,6 +1,6 @@
 import type { RootState } from "@/app/store";
 import DataTable from "@/components/common/DataTable";
-import DropDown from "@/components/common/DropDown";
+import DropDown, {type Option} from "@/components/common/DropDown";
 import Page from "@/components/common/Page";
 import { Button } from "@/components/ui/button";
 import { transactionsColumns } from "@/features/transactions/transactionsColumns";
@@ -18,9 +18,17 @@ export default function TransactionsView() {
   const [selectedBuilding, setSelectedBuilding] = useState<string>("All")
   const [allTransactions, setAllTransactions] = useState<TransactionsDetails[]>([])
 
-  const buildingNamesList = useSelector(
-    (state: RootState) => state.buildings
-  )
+  const {
+    buildingNames,
+    roomLayouts,
+    paymentModes,
+    roomStatus,
+  } = useSelector((state: RootState) => state.masterData.data)
+
+    const buildingNameOptions: Option[] = buildingNames.map((name) => (
+      { label: name, value: name }
+    ))
+
   useEffect(() => {
     let cancelled = false
 
@@ -57,15 +65,9 @@ export default function TransactionsView() {
         <div className="flex justify-end">
           <DropDown
             placeholder="Select Building"
-            options={[
-              { label: "All", value: "All" },
-              ...buildingNamesList.data.map((n) => ({
-                label: n,
-                value: n,
-              })),
-            ]}
+            options={buildingNameOptions}
             value={selectedBuilding}
-            onChange={(value, option) => setSelectedBuilding(String(value))}
+            onChange={(value) => setSelectedBuilding(String(value))}
             className="w-full max-w-58"
           />
         </div>
