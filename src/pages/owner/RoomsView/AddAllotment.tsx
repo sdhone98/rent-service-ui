@@ -47,29 +47,29 @@ export default function AddAllotment() {
     dispatch(fetchTenants({ active: true }))
   }, [dispatch])
 
-useEffect(() => {
+  useEffect(() => {
     let cancelled = false
     api
-        .get<Room[]>("/worker/room-master/", {
-            params: {
-                room_status: "UN-OCCUPIED"
-            },
-            showLoader: false
-        })
-        .then((res) => {
-            if (!cancelled) setRooms(res.data)
-        })
-        .catch((err) => {
-            if (!cancelled) notifyApiError(err, "Could not load rooms")
-        })
-        .finally(() => {
-            if (!cancelled) setRoomsLoading(false)
-        })
+      .get<Room[]>("/worker/room-master/", {
+        params: {
+          room_status: "UN-OCCUPIED"
+        },
+        showLoader: false
+      })
+      .then((res) => {
+        if (!cancelled) setRooms(res.data)
+      })
+      .catch((err) => {
+        if (!cancelled) notifyApiError(err, "Could not load rooms")
+      })
+      .finally(() => {
+        if (!cancelled) setRoomsLoading(false)
+      })
 
     return () => {
-        cancelled = true
+      cancelled = true
     }
-}, [])
+  }, [])
 
   const roomOptions: Option[] = useMemo(
     () => rooms.map((r) => ({ value: r.id, label: `${r.build_name} - ${r.room_no}` })),
