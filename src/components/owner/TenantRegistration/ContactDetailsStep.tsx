@@ -10,7 +10,6 @@ import type { ContactDetails } from "@/types/tenant"
 interface Props {
   defaultValues: Partial<ContactDetails>
   onSubmit: (values: ContactDetails) => Promise<void>
-  onBack?: () => void
   submitLabel?: string
 }
 

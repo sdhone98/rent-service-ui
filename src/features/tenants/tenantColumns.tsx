@@ -1,5 +1,4 @@
 import type { Column } from "@/components/common/DataTable"
-import { Separator } from "@/components/ui/separator"
 import type { TenantAllDetails } from "@/types/tenant"
 
 const formatDate = (iso: string) =>
@@ -37,6 +36,17 @@ export const tenantColumns: Column<TenantAllDetails>[] = [
                 <div className="text-sm">
                     <div>{t.contact.wa_no}</div>
                     <div>{t.contact.email}</div>
+                </div>
+            ) : dash,
+    },
+    {
+        header: "Aadhar | Pan | Voter",
+        searchText: (t) => `${t.doc?.aadhar_no ?? ""} ${t.doc?.pan_no ?? ""} ${t.doc?.voter_no ?? ""}`,
+        cell: (t) =>
+            t.doc ? (
+                <div className="text-sm">
+                    <div>{t.doc.aadhar_no?.replace(/(\d{4})(?=\d)/g, "$1 ")}</div>                    <div>{t.doc.pan_no}</div>
+                    <div>{t.doc.voter_no}</div>
                 </div>
             ) : dash,
     },
