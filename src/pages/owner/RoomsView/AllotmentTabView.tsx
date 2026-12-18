@@ -56,6 +56,7 @@ export default function AllotmentTabView({
             columns={allotmentDataColumns}
             data={allotmentMasterData}
             rowKey={(t) => t.id}
+            pageSize={5}
             loading={loading}
             searchPlaceholder="Search by name, room no, building..."
             emptyMessage="No Allotment yet. Click “Allotment” to create one."

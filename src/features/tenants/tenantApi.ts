@@ -1,9 +1,26 @@
 import { api } from "@/lib/api"
 import type { AddressDetails, ContactDetails, UserDetails } from "@/types/tenant"
 
-export async function getAllTenantDetails() {
-  const res = await api.get("/worker/users/")
-  return { id: res.data, message: res.message }
+// export async function getAllTenantDetails() {
+//   const res = await api.get("/worker/users/")
+//   return { id: res.data, message: res.message }
+// }
+
+interface TenantQueryParams {
+  is_active?: boolean
+}
+export async function getAllTenantDetails(
+  params: TenantQueryParams = {}
+) {
+  const res = await api.get("/worker/users/", {
+    params: {
+      ...params
+    }
+  })
+  return {
+    id: res.data,
+    message: res.message
+  }
 }
 // Step 1: creates the user and returns the new id
 export async function createTenantUser(payload: UserDetails) {
