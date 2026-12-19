@@ -1,5 +1,5 @@
 import { api } from "@/lib/api"
-import type { AddressDetails, ContactDetails, UserDetails } from "@/types/tenant"
+import type { AddressDetails, ContactDetails, DocsDetails, UserDetails } from "@/types/tenant"
 
 // export async function getAllTenantDetails() {
 //   const res = await api.get("/worker/users/")
@@ -37,3 +37,6 @@ export const saveContactDetails = (id: number, payload: ContactDetails) =>
 
 export const saveAddressDetails = (id: number, payload: AddressDetails) =>
   api.post(`/worker/users/${id}/addresses/`, payload)
+
+export const saveDocDetails = (id: number, payload: DocsDetails) =>
+  api.post(`/worker/users/${id}/docs/`, payload)

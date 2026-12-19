@@ -18,6 +18,12 @@ export interface AddressDetails {
   pn_code: string
 }
 
+export interface DocsDetails {
+  aadhar_no: string
+  pan_no: string
+  voter_no: string
+}
+
 
 export interface TenantAllDetails {
   id: number
@@ -41,6 +47,12 @@ export interface TenantAllDetails {
     ct: string
     pn_code: string
     ts: string
+  } | null
+  doc: {
+    id: number
+    aadhar_no: string
+    pan_no: string
+    voter_no?: string
   } | null
   ts: string
 }

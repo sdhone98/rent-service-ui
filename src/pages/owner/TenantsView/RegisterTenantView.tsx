@@ -6,19 +6,21 @@ import {
   createTenantUser,
   saveAddressDetails,
   saveContactDetails,
+  saveDocDetails,
   updateTenantUser,
 } from "@/features/tenants/tenantApi"
-import type { AddressDetails, ContactDetails, UserDetails } from "@/types/tenant"
+import type { AddressDetails, ContactDetails, DocsDetails, UserDetails } from "@/types/tenant"
 import UserDetailsStep from "@/components/owner/TenantRegistration/UserDetailsStep"
 import ContactDetailsStep from "@/components/owner/TenantRegistration/ContactDetailsStep"
 import AddressDetailsStep from "@/components/owner/TenantRegistration/AddressDetailsStep"
 import { notify, notifyApiError } from "@/lib/notify"
+import DocsDetailsStep from "@/components/owner/TenantRegistration/DocsDetailsStep"
 
-const steps = ["User details", "Contact details", "Address details"]
+const steps = ["User details", "Contact details", "Address details", "Identity Documnet Details"]
 
 export default function RegisterTenantView() {
   const navigate = useNavigate()
-  const [step, setStep] = useState(0)
+  const [step, setStep] = useState(3)
   const [tenantId, setTenantId] = useState<number | null>(null)
   const [error, setError] = useState<string | null>(null)
 
@@ -26,6 +28,7 @@ export default function RegisterTenantView() {
   const [user, setUser] = useState<Partial<UserDetails>>({ role: "TENANT" })
   const [contact, setContact] = useState<Partial<ContactDetails>>({})
   const [address, setAddress] = useState<Partial<AddressDetails>>({})
+  const [docs, setDocs] = useState<Partial<DocsDetails>>({})
 
 
   const saveUser = async (values: UserDetails) => {
@@ -58,18 +61,31 @@ export default function RegisterTenantView() {
     }
   }
 
-  // Step 3: save address details, then finish
+  // Step 3: save address details
   const saveAddress = async (values: AddressDetails) => {
     if (!tenantId) return
     try {
       const res = await saveAddressDetails(tenantId, values)
-      notify.success(res.message ?? "Tenant registered")
-      navigate("/owner/tenants", { replace: true })
+      notify.success(res.message ?? "Address details saved")
+      setAddress(values)
+      setStep(3)
     } catch (err) {
       notifyApiError(err, "Could not save address details")
     }
   }
-  const goBack = () => { setError(null); setStep((s) => s - 1) }
+
+    // Step 4: save docs details, then finish
+  const saveDocs = async (values: DocsDetails) => {
+    if (!tenantId) return
+    try {
+      const res = await saveDocDetails(tenantId, values)
+      setDocs(values)
+      notify.success(res.message ?? "Tenant registered")
+      navigate("/owner/tenants", { replace: true })
+    } catch (err) {
+      notifyApiError(err, "Could not save indentity document details")
+    }
+  }
 
   return (
     <Page title="Add Tenant">
@@ -87,14 +103,20 @@ export default function RegisterTenantView() {
         )}
 
         {step === 1 && (
-          <ContactDetailsStep defaultValues={contact} onSubmit={saveContact} onBack={goBack} />
+          <ContactDetailsStep defaultValues={contact} onSubmit={saveContact} />
         )}
 
         {step === 2 && (
           <AddressDetailsStep
             defaultValues={address}
             onSubmit={saveAddress}
-            onBack={goBack}
+          />
+        )}
+
+        {step === 3 && (
+          <DocsDetailsStep
+            defaultValues={docs}
+            onSubmit={saveDocs}
             submitLabel="Finish"
           />
         )}
