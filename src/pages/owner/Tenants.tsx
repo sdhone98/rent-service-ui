@@ -49,7 +49,6 @@ export default function TenantsView() {
         <Plus />
         Add Tenant
       </Button>
-
     }>
       <div className="flex-col h-64 items-center justify-center rounded-lg text-muted-foreground">
         <div className="flex h-9 items-center justify-self-end gap-2">
@@ -65,9 +64,12 @@ export default function TenantsView() {
           columns={tenantColumns}
           data={allTenantsDetails}
           rowKey={(t) => t.id}
+          pageSize={8}
           loading={loading}
           searchPlaceholder="Search by name, phone, email, address..."
           emptyMessage="No tenants yet. Click “Add Tenant” to create one."
+          onRowClick={(t) => navigate(`/owner/tenants/${t.id}`)}
+
         />
       </div>
     </Page >

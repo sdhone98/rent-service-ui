@@ -3,6 +3,7 @@ export interface UserDetails {
   m_name?: string
   l_name: string
   role: string
+  ts: Date
 }
 
 export interface ContactDetails {
