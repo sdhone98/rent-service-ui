@@ -4,6 +4,7 @@ import { api } from "@/lib/api";
 import { notifyApiError } from "@/lib/notify";
 import type { RoomMasterDetails } from "@/types/tenant";
 import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 interface RoomMasterTabViewProps {
     buildingName: string;
@@ -13,6 +14,8 @@ export default function RoomMasterTabView({
     buildingName,
     showFreeRooms
 }: RoomMasterTabViewProps) {
+
+    const navigate = useNavigate()
     const [loading, setLoading] = useState(false)
     const [roomsMasterData, setRoomsMasterData] = useState<RoomMasterDetails[]>([])
 
@@ -57,6 +60,8 @@ export default function RoomMasterTabView({
             loading={loading}
             searchPlaceholder="Search by name, phone, email, address..."
             emptyMessage="No tenants yet. Click “Add Tenant” to create one."
+            onRowClick={(t) => navigate(`/owner/rooms/${t.id}`)}
+
         />
     )
 }

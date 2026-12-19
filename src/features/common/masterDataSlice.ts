@@ -8,6 +8,7 @@ export interface MasterData {
     roomLayouts: string[]
     paymentModes: string[]
     roomStatus: string[]
+    floors: string[]
 }
 
 // API Response Interface
@@ -15,9 +16,10 @@ interface MasterDataResponse {
     status: boolean
     message: string
     building_names: string[]
-        room_layouts: string[]
-        payment_modes: string[]
-        room_status: string[]
+    room_layouts: string[]
+    payment_modes: string[]
+    room_status: string[]
+    floors: string[]
     errors: unknown
 }
 
@@ -34,6 +36,7 @@ const initialState: MasterDataState = {
         roomLayouts: [],
         paymentModes: [],
         roomStatus: [],
+        floors: [],
     },
     status: "idle",
     error: null,
@@ -54,7 +57,7 @@ export const fetchMasterData = createAsyncThunk<
                     showLoader: false,
                 }
             )
-            
+
             const data = res.data
 
             return {
@@ -62,6 +65,7 @@ export const fetchMasterData = createAsyncThunk<
                 roomLayouts: data.room_layouts,
                 paymentModes: data.payment_modes,
                 roomStatus: data.room_status,
+                floors: data.floors,
             }
 
         } catch (err) {

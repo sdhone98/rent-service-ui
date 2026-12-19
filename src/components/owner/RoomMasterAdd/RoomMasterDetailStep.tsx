@@ -31,6 +31,7 @@ export default function RoomMasterDetailStep({
         roomLayouts,
         paymentModes,
         roomStatus,
+        floors,
     } = useSelector((state: RootState) => state.masterData.data)
 
     const buildingNameOptions: Option[] = buildingNames
@@ -43,6 +44,9 @@ export default function RoomMasterDetailStep({
     const roomLayoutOptions: Option[] = roomLayouts.map((name) => (
         { label: name, value: name }
     ))
+    const floorsOptions: Option[] = floors.map((name) => (
+        { label: name, value: name }
+    ))
 
     return (
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
@@ -52,7 +56,20 @@ export default function RoomMasterDetailStep({
             </FormField>
 
             <FormField label="Floor" htmlFor="flr_no" error={errors.flr_no?.message}>
-                <Input id="flr_no" type="number" {...register("flr_no", { required: "Floor required" })} />
+                <Controller
+                    name="flr_no"
+                    control={control}
+                    rules={{ required: "Floor required" }}
+                    render={({ field }) => (
+                        <DropDown
+                            id="flr_no"
+                            options={floorsOptions}
+                            value={field.value ?? null}
+                            onChange={field.onChange}
+                            placeholder="Select Floor"
+                        />
+                    )}
+                />
             </FormField>
 
             <FormField label="Building" htmlFor="build_name" error={errors.build_name?.message}>

@@ -61,11 +61,17 @@ export interface TenantAllDetails {
 export interface RoomMasterDetails {
   id: number
   room_no: number
-  flr_no: number
-  add: string
+  flr_no: string
+  add?: string
   build_name: string
   area: number
-  layout: number
+  layout: string
+  meter: {
+    meter_no: string
+    bu_code: number
+    con_type: string
+
+  }
 }
 
 export interface RoomAllotmentInputDetails {
@@ -87,7 +93,7 @@ export interface AllotmentMasterDetails {
   room_details: {
     id: number
     room_no: number
-    flr_no: number
+    flr_no: string
     build_name: string
   }
   allotment_extra?: {
