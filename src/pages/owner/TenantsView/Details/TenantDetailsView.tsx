@@ -15,12 +15,13 @@ import {
 import { notify, notifyApiError } from "@/lib/notify"
 import { invalidateTenants } from "@/features/tenants/tenantsSlice"
 import {
-    deleteTenant, getTenant, updateAddressDetails, updateContactDetails, updateTenantUser,
+    deleteTenant, getTenant, updateAddressDetails, updateContactDetails, updateDocDetails, updateTenantUser,
 } from "@/features/tenants/tenantApi"
 import type { TenantAllDetails } from "@/types/tenant"
 import UserDetailsStep from "@/components/owner/TenantRegistration/UserDetailsStep"
 import ContactDetailsStep from "@/components/owner/TenantRegistration/ContactDetailsStep"
 import AddressDetailsStep from "@/components/owner/TenantRegistration/AddressDetailsStep"
+import DocsDetailsStep from "@/components/owner/TenantRegistration/DocsDetailsStep"
 
 const formatDateTime = (iso?: string) =>
     iso ? new Intl.DateTimeFormat("en-IN", { dateStyle: "medium", timeStyle: "short" }).format(new Date(iso)) : "—"
@@ -189,7 +190,7 @@ export default function TenantDetailsView() {
                 </Section>
 
                 {/* ── Address ── */}
-                <Section title="Address" className="lg:col-span-2">
+                <Section title="Address">
                     {editing ? (
                         <AddressDetailsStep
                             defaultValues={tenant.address ?? {}}
@@ -206,6 +207,26 @@ export default function TenantDetailsView() {
                         </dl>
                     ) : (
                         <p className="text-sm text-muted-foreground">No address added yet.</p>
+                    )}
+                </Section>
+
+                
+                {/* ── Docs ── */}
+                <Section title="Docs">
+                    {editing ? (
+                        <DocsDetailsStep
+                            defaultValues={tenant.doc ?? {}}
+                            submitLabel="Save changes"
+                            onSubmit={(v) => save(() => updateDocDetails(tenantId, v), "Could not update documents")}
+                        />
+                    ) : tenant.address ? (
+                        <dl>
+                            <Row label="Addhar Number" value={tenant.doc?.aadhar_no} />
+                            <Row label="Pan Number" value={tenant.doc?.pan_no} />
+                            <Row label="Voter Number (optional)" value={tenant.doc?.voter_no} />
+                        </dl>
+                    ) : (
+                        <p className="text-sm text-muted-foreground">No documents added yet.</p>
                     )}
                 </Section>
             </div>

@@ -52,3 +52,6 @@ export const updateAddressDetails = (id: number, payload: AddressDetails) =>
 
 export const saveDocDetails = (id: number, payload: DocsDetails) =>
   api.post(`/worker/users/${id}/docs/`, payload)
+
+export const updateDocDetails = (id: number, payload: DocsDetails) =>
+  api.patch(`/worker/users/${id}/docs/`, payload)
