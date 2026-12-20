@@ -82,14 +82,16 @@ export default function RoomsView() {
 
         </div>
         {
-          selectedTab === 1 ?
-            <RoomMasterTabView
-              buildingName={selectedBuilding}
-              showFreeRooms={unAllocatedRooms}
-            /> : <AllotmentTabView
-              buildingName={selectedBuilding}
-              showFreeRooms={unAllocatedRooms}
-            />
+          (selectedTab === 1) && <RoomMasterTabView
+            buildingName={selectedBuilding}
+            showFreeRooms={unAllocatedRooms}
+          />
+        }
+        {
+          (selectedTab === 2) && <AllotmentTabView
+            buildingName={selectedBuilding}
+            showFreeRooms={unAllocatedRooms}
+          />
         }
       </div>
     </Page>

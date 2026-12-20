@@ -26,7 +26,7 @@ export const useAppSelector = useSelector.withTypes<RootState>()
 export default function AddAllotment() {
   const navigate = useNavigate()
   const dispatch = useAppDispatch()
-  const [step, setStep] = useState(2)
+  const [step, setStep] = useState(0)
   const [allotmentId, setAllotmentId] = useState<number | null>(null)
 
   // Drafts so "Back" keeps what was typed
