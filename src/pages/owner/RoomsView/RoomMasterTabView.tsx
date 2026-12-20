@@ -8,11 +8,11 @@ import { useNavigate } from "react-router-dom";
 
 interface RoomMasterTabViewProps {
     buildingName: string;
-    showFreeRooms: boolean;
+    roomStatusChoice: string;
 }
 export default function RoomMasterTabView({
     buildingName,
-    showFreeRooms
+    roomStatusChoice
 }: RoomMasterTabViewProps) {
 
     const navigate = useNavigate()
@@ -29,10 +29,8 @@ export default function RoomMasterTabView({
 
                 const res = await api.get<RoomMasterDetails[]>("/worker/room-master/", {
                     params: {
-                        free_rooms: showFreeRooms,
-                        ...(buildingName !== "All" && {
-                            build_name: buildingName.toUpperCase()
-                        })
+                        room_status: roomStatusChoice,
+                        build_name:buildingName
                     },
                     showLoader: false
                 })
@@ -51,7 +49,7 @@ export default function RoomMasterTabView({
         return () => {
             cancelled = true
         }
-    }, [buildingName, showFreeRooms])
+    }, [buildingName, roomStatusChoice])
     return (
         <DataTable
             columns={masterDataColumns}

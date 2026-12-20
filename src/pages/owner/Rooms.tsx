@@ -29,6 +29,13 @@ export default function RoomsView() {
   ))
 
 
+  
+  const roomStatusOptions: Option[] = roomStatus.map((name) => (
+    { label: name, value: name }
+  ))
+
+
+  const [roomStatusCh, setRoomStatusCh] = useState<string>("ALL")
   const [unAllocatedRooms, setUnAllocatedRooms] = useState<boolean>(true)
   const [selectedBuilding, setSelectedBuilding] = useState<string>("All")
   const [selectedTab, setSelectedTab] = useState<number>(1)
@@ -56,27 +63,19 @@ export default function RoomsView() {
             </TabsList>
           </Tabs>
           <div className="flex gap-4 items-center justify-center">
-            <div className="flex gap-2 items-center">
-              <div className="flex items-center justify-between rounded-full border gap-2 h-9 p-2 px-3">
-
-                <Switch
-                  id="wa-same"
-                  size="sm"
-                  checked={unAllocatedRooms}
-                  onCheckedChange={setUnAllocatedRooms}
-                  aria-label="Allocated"
-                />
-                <Label htmlFor="wa-same" className="text-sm font-medium">
-                  Allocated
-                </Label>
-              </div>
-            </div>
+            <DropDown
+              placeholder="Room Staus"
+              options={roomStatusOptions}
+              value={roomStatusCh}
+              onChange={(value) => setRoomStatusCh(String(value))}
+              className="w-full min-w-48"
+            />
             <DropDown
               placeholder="Select Building"
               options={buildingNameOptions}
               value={selectedBuilding}
               onChange={(value) => setSelectedBuilding(String(value))}
-              className="w-full min-w-58"
+              className="w-full min-w-48"
             />
           </div>
 
@@ -84,7 +83,7 @@ export default function RoomsView() {
         {
           (selectedTab === 1) && <RoomMasterTabView
             buildingName={selectedBuilding}
-            showFreeRooms={unAllocatedRooms}
+            roomStatusChoice={roomStatusCh}
           />
         }
         {
