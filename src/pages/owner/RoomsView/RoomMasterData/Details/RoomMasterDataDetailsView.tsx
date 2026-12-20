@@ -1,9 +1,8 @@
-import { useAppDispatch, useAppSelector } from "@/app/hooks";
+import { useAppDispatch } from "@/app/hooks";
 import Page from "@/components/common/Page";
 import MeterDetailStep from "@/components/owner/RoomMasterAdd/MeterDetailStep";
 import RoomMasterDetailStep from "@/components/owner/RoomMasterAdd/RoomMasterDetailStep";
 import { AlertDialog, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "@/components/ui/alert-dialog";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -14,9 +13,6 @@ import axios from "axios";
 import { ArrowLeft, Check, Pencil, Trash2 } from "lucide-react";
 import { useCallback, useEffect, useState, type ReactNode } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-
-const formatDateTime = (iso?: string) =>
-    iso ? new Intl.DateTimeFormat("en-IN", { dateStyle: "medium", timeStyle: "short" }).format(new Date(iso)) : "—"
 
 
 function Section({ title, children, className }: { title: string; children: ReactNode; className?: string }) {
@@ -43,7 +39,6 @@ export default function RoomMasterDataDetailsView() {
     const { id } = useParams()
     const roomId = Number(id)
     const navigate = useNavigate()
-    const dispatch = useAppDispatch()
 
     const [room, setRoom] = useState<RoomMasterDetails | null>(null)
     const [editing, setEditing] = useState(false)

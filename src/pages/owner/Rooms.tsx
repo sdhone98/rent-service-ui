@@ -29,7 +29,7 @@ export default function RoomsView() {
   ))
 
 
-  const [unAllocatedRooms, setUnAllocatedRooms] = useState<boolean>(false)
+  const [unAllocatedRooms, setUnAllocatedRooms] = useState<boolean>(true)
   const [selectedBuilding, setSelectedBuilding] = useState<string>("All")
   const [selectedTab, setSelectedTab] = useState<number>(1)
   return (
@@ -75,7 +75,7 @@ export default function RoomsView() {
               placeholder="Select Building"
               options={buildingNameOptions}
               value={selectedBuilding}
-              onChange={(value, option) => setSelectedBuilding(String(value))}
+              onChange={(value) => setSelectedBuilding(String(value))}
               className="w-full min-w-58"
             />
           </div>

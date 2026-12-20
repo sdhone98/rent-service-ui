@@ -87,9 +87,7 @@ export interface AllotmentMasterDetails {
   end_date: string
   actual_end_date?: string
   is_active: boolean
-  person_details: {
-    name: string
-  }
+  person_details: TenantAllDetails
   room_details: {
     id: number
     room_no: number
