@@ -50,7 +50,7 @@ export default function TenantsView() {
         Add Tenant
       </Button>
     }>
-      <div className="flex-col h-64 items-center justify-center rounded-lg text-muted-foreground">
+      <div className="flex-col h-64 space-y-2">
         <div className="flex h-9 items-center justify-self-end gap-2">
           <div className="flex items-center justify-between rounded-full border gap-2 h-9 py-2 px-3">
             <Switch id="airplane-mode"

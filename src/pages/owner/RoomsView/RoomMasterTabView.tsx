@@ -57,6 +57,7 @@ export default function RoomMasterTabView({
             columns={masterDataColumns}
             data={roomsMasterData}
             rowKey={(t) => t.id}
+            pageSize={8}
             loading={loading}
             searchPlaceholder="Search by name, phone, email, address..."
             emptyMessage="No tenants yet. Click “Add Tenant” to create one."

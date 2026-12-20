@@ -61,7 +61,7 @@ export default function TransactionsView() {
         Create
       </Button>
     }>
-      <div>
+      <div className="flex-col h-64 space-y-2">
         <div className="flex justify-end">
           <DropDown
             placeholder="Select Building"

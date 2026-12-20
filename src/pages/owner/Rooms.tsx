@@ -47,7 +47,7 @@ export default function RoomsView() {
     }
     >
 
-      <div className="flex-col justify-center rounded-lg text-muted-foreground space-y-2">
+      <div className="flex-col h-64 space-y-2">
         <div className="w-full h-9 flex items-center content-around">
           <Tabs defaultValue={selectedTab} value={selectedTab} onValueChange={setSelectedTab} className="w-[400px] flex-1">
             <TabsList>
