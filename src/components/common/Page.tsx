@@ -13,15 +13,13 @@ interface PageProps {
 
 export default function Page({ title, actions, children, className }: PageProps) {
   return (
-    <div className={cn("flex flex-1 flex-col gap-3", className)}>
-      <div className="flex flex-wrap items-center justify-between gap-3 h-10 space-x-2">
-        <div className="flex items-center gap-3">
+    <div className={cn("flex min-w-0 flex-1 flex-col gap-3", className)}>
+      <div className="flex min-h-10 flex-wrap items-center justify-between gap-x-3 gap-y-2">
+        <div className="flex min-w-0 items-center gap-2 sm:gap-3">
           <SidebarTrigger />
-          <div>
-            <h1 className="text-2xl font-semibold tracking-tight">{title}</h1>
-          </div>
+          <h1 className="truncate text-xl font-semibold tracking-tight sm:text-2xl">{title}</h1>
         </div>
-        {actions && <div className="flex items-center">{actions}</div>}
+        {actions && <div className="ml-auto flex items-center">{actions}</div>}
       </div>
       <Separator />
       <div className="flex-1">{children}</div>
