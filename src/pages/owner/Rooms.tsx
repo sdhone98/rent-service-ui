@@ -15,7 +15,7 @@ type TabKey = "master" | "allotment"
 export default function RoomsView() {
 
   const navigate = useNavigate()
-  const { buildingNames, roomStatus } = useSelector(
+  const { buildingNames, roomStatus, allotmentStatus} = useSelector(
     (state: RootState) => state.masterData.data
   )
 
@@ -27,8 +27,13 @@ export default function RoomsView() {
     { label: name, value: name }
   ))
 
+const allotementStatusOptions: Option[] = allotmentStatus.map((name) => (
+    { label: name, value: name }
+  ))
+
   const [roomStatusCh, setRoomStatusCh] = useState<string>("ALL")
   const [selectedBuilding, setSelectedBuilding] = useState<string>("All")
+  const [allotementStatus, setAllotementStatus] = useState<string>("ALLOTTED")
   const [selectedTab, setSelectedTab] = useState<TabKey>("master")
 
   return (
@@ -67,6 +72,15 @@ export default function RoomsView() {
             className={`grid w-full gap-2 md:flex md:w-auto md:justify-end ${selectedTab === "master" ? "grid-cols-2" : "grid-cols-1"
               }`}
           >
+            <div className="min-w-0 md:w-48">
+              <DropDown
+                placeholder="Select Building"
+                options={buildingNameOptions}
+                value={selectedBuilding}
+                onChange={(value) => setSelectedBuilding(String(value))}
+                className="w-full"
+              />
+            </div>
             {selectedTab === "master" && (
               <div className="min-w-0 md:w-48">
                 <DropDown
@@ -78,15 +92,18 @@ export default function RoomsView() {
                 />
               </div>
             )}
-            <div className="min-w-0 md:w-48">
-              <DropDown
-                placeholder="Select Building"
-                options={buildingNameOptions}
-                value={selectedBuilding}
-                onChange={(value) => setSelectedBuilding(String(value))}
-                className="w-full"
-              />
-            </div>
+            {selectedTab === "allotment" && (
+              <div className="min-w-0 md:w-48">
+                <DropDown
+                  placeholder="Select allotment"
+                  options={allotementStatusOptions}
+                  value={allotementStatus}
+                  onChange={(value) => setAllotementStatus(String(value))}
+                  className="w-full"
+                />
+              </div>
+            )}
+
           </div>
         </div>
 
@@ -99,7 +116,7 @@ export default function RoomsView() {
         {selectedTab === "allotment" && (
           <AllotmentTabView
             buildingName={selectedBuilding}
-            showFreeRooms={true}
+            allotementStatus={allotementStatus}
           />
         )}
       </div>

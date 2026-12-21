@@ -8,12 +8,12 @@ import { useNavigate } from "react-router-dom"
 
 interface AllotmentTabViewProps {
     buildingName: string;
-    showFreeRooms: boolean;
+    allotementStatus: string;
 }
 
 export default function AllotmentTabView({
     buildingName,
-    showFreeRooms
+    allotementStatus
 }: AllotmentTabViewProps) {
     
     const navigate = useNavigate()
@@ -30,10 +30,8 @@ export default function AllotmentTabView({
 
                 const res = await api.get<AllotmentMasterDetails[]>("/worker/room-allotments/", {
                     params: {
-                        only_occupied: showFreeRooms,
-                        ...(buildingName !== "All" && {
-                            build_name: buildingName.toUpperCase()
-                        })
+                        allotment_type: allotementStatus,
+                        build_name:buildingName
                     },
                     showLoader: false
                 })
@@ -52,7 +50,7 @@ export default function AllotmentTabView({
         return () => {
             cancelled = true
         }
-    }, [buildingName, showFreeRooms])
+    }, [buildingName, allotementStatus])
 
     return (
         <DataTable
