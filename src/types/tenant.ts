@@ -93,6 +93,7 @@ export interface AllotmentMasterDetails {
     room_no: number
     flr_no: string
     build_name: string
+    layout: string
   }
   allotment_extra?: {
     id: number
