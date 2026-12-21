@@ -1,0 +1,120 @@
+export interface UserDetails {
+  f_name: string
+  m_name?: string
+  l_name: string
+  role: string
+}
+
+export interface ContactDetails {
+  email: string
+  phn_no: string
+  alt_phn_no?: string
+  wa_no: string
+}
+
+export interface AddressDetails {
+  old_add: string
+  ct: string
+  pn_code: string
+}
+
+export interface DocsDetails {
+  aadhar_no: string
+  pan_no: string
+  voter_no: string
+}
+
+
+export interface TenantAllDetails {
+  id: number
+  username: string
+  name: string
+  role: string
+  contact: {
+    id: number
+    person: number
+    email: string
+    phn_no: string
+    alt_phn_no?: string
+    wa_no?: string
+  } | null
+  address: {
+    id: number
+    person: number
+    old_add: string
+    st: string
+    dt: string
+    ct: string
+    pn_code: string
+    ts: string
+  } | null
+  doc: {
+    id: number
+    aadhar_no: string
+    pan_no: string
+    voter_no?: string
+  } | null
+  ts: string
+}
+
+export interface RoomMasterDetails {
+  id: number
+  room_no: number
+  flr_no: number
+  add: string
+  build_name: string
+  area: number
+  layout: number
+}
+
+export interface RoomAllotmentInputDetails {
+  room: number
+  person: number
+  start_date: string
+}
+
+export interface AllotmentMasterDetails {
+  id: number
+  room: number
+  start_date: number
+  end_date: string
+  actual_end_date?: string
+  is_active: boolean
+  person_details: {
+    name: string
+  }
+  room_details: {
+    id: number
+    room_no: number
+    flr_no: number
+    build_name: string
+  }
+  allotment_extra?: {
+    id: number
+    agg_available: boolean
+    is_painted: boolean
+    is_water_tank: boolean
+    is_grill: boolean
+    is_ele_bill_clear: boolean
+    desc: string
+  }
+  rental_detail?: {
+    id: number
+    deposit: number
+    rent: number
+    maintenance: number
+    total_rent: number
+  }
+}
+
+export interface TransactionsDetails {
+  id: number
+  room_map: number
+  amount: number
+  payment_mode: string
+  comment?: string
+  payment_ts: string
+  ts: string
+  is_rent: boolean
+  room_details: AllotmentMasterDetails
+}

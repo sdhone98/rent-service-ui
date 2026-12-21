@@ -1,0 +1,70 @@
+import { createBrowserRouter, Navigate } from "react-router-dom"
+import RequireAuth from "./RequireAuth"
+import GuestOnly from "./GuestOnly"
+import Home from "@/pages/Home"
+import LoginPage from "@/features/auth/LoginPage"
+import TenantDashboard from "@/pages/tenant/Dashboard"
+import DashboardLayout from "@/components/layouts/DashboardLayout"
+import OwnerDashboard from "@/pages/owner/Dashboard"
+import Tenants from "@/pages/owner/Tenants"
+import Rooms from "@/pages/owner/Rooms"
+import Transactions from "@/pages/owner/Transactions"
+import AppSidebar from "@/components/common/AppSidebar"
+import { ownerNav, tenantNav } from "./navigation"
+import AddRoomMasterDataView from "@/pages/owner/RoomsView/AddRoomMasterDataView"
+import RegisterTenantView from "@/pages/owner/TenantsView/RegisterTenantView"
+import Sample from "@/pages/Sample"
+import AddAllotment from "@/pages/owner/RoomsView/AddAllotment"
+import CreateTransactionView from "@/pages/owner/TransactionView/CreateTransactionView"
+
+export const router = createBrowserRouter([
+  { path: "/", element: <Home /> },
+
+  { element: <GuestOnly />, children: [{ path: "/login", element: <LoginPage /> }] },
+
+  // OWNER: guard → layout (with sidebar) → pages
+  {
+    element: <RequireAuth allowedRoles={["owner"]} />,
+    children: [
+      {
+        element: (
+          <DashboardLayout
+            sidebar={<AppSidebar label="Owner" homeUrl="/owner" items={ownerNav} />}
+          />
+        ),
+        children: [
+          { path: "/owner", element: <OwnerDashboard /> },
+          { path: "/owner/tenants", element: <Tenants /> },
+          { path: "/owner/tenants/add", element: <RegisterTenantView /> },
+          { path: "/owner/rooms", element: <Rooms /> },
+          { path: "/owner/rooms/add", element: <AddRoomMasterDataView /> },
+          { path: "/owner/rooms/allotment/add", element: <AddAllotment /> },
+          { path: "/owner/transactions", element: <Transactions /> },
+          { path: "/owner/transactions/add", element: <CreateTransactionView /> },
+          { path: "/owner/sample", element: <Sample /> },
+        ],
+      },
+    ],
+  },
+
+  // TENANT (placeholder for now)
+  {
+    element: <RequireAuth allowedRoles={["tenant"]} />,
+    children: [
+      {
+        element: (
+          <DashboardLayout
+            sidebar={<AppSidebar label="Tenant" homeUrl="/tenant" items={tenantNav} />}
+          />
+        ),
+        children: [
+          { path: "/tenant", element: <TenantDashboard /> },
+          // { path: "/tenant/lease", element: <MyLease /> },
+          // { path: "/tenant/payments", element: <Payments /> },
+        ],
+      },
+    ],
+  },
+
+  { path: "*", element: <Navigate to="/" replace /> },
+])
