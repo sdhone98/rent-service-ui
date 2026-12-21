@@ -219,7 +219,7 @@ export default function TenantDetailsView() {
                             submitLabel="Save changes"
                             onSubmit={(v) => save(() => updateDocDetails(tenantId, v), "Could not update documents")}
                         />
-                    ) : tenant.address ? (
+                    ) : tenant.doc ? (
                         <dl>
                             <Row label="Addhar Number" value={tenant.doc?.aadhar_no} />
                             <Row label="Pan Number" value={tenant.doc?.pan_no} />
