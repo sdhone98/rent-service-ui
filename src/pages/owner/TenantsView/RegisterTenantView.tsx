@@ -20,7 +20,7 @@ const steps = ["User details", "Contact details", "Address details", "Identity D
 
 export default function RegisterTenantView() {
   const navigate = useNavigate()
-  const [step, setStep] = useState(3)
+  const [step, setStep] = useState(0)
   const [tenantId, setTenantId] = useState<number | null>(null)
   const [error, setError] = useState<string | null>(null)
 

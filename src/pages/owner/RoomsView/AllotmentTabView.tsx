@@ -4,16 +4,19 @@ import { api } from "@/lib/api"
 import { notifyApiError } from "@/lib/notify"
 import type { AllotmentMasterDetails } from "@/types/tenant"
 import { useEffect, useState } from "react"
+import { useNavigate } from "react-router-dom"
 
 interface AllotmentTabViewProps {
     buildingName: string;
-    showFreeRooms: boolean;
+    allotementStatus: string;
 }
 
 export default function AllotmentTabView({
     buildingName,
-    showFreeRooms
+    allotementStatus
 }: AllotmentTabViewProps) {
+    
+    const navigate = useNavigate()
     const [loading, setLoading] = useState(false)
     const [allotmentMasterData, setAllotmentMasterData] = useState<AllotmentMasterDetails[]>([])
 
@@ -27,10 +30,8 @@ export default function AllotmentTabView({
 
                 const res = await api.get<AllotmentMasterDetails[]>("/worker/room-allotments/", {
                     params: {
-                        only_occupied: showFreeRooms,
-                        ...(buildingName !== "All" && {
-                            build_name: buildingName.toUpperCase()
-                        })
+                        allotment_type: allotementStatus,
+                        build_name:buildingName
                     },
                     showLoader: false
                 })
@@ -49,7 +50,7 @@ export default function AllotmentTabView({
         return () => {
             cancelled = true
         }
-    }, [buildingName, showFreeRooms])
+    }, [buildingName, allotementStatus])
 
     return (
         <DataTable
@@ -60,6 +61,7 @@ export default function AllotmentTabView({
             loading={loading}
             searchPlaceholder="Search by name, room no, building..."
             emptyMessage="No Allotment yet. Click “Allotment” to create one."
+            onRowClick={(t) => navigate(`/owner/rooms/allotment/${t.id}`)}
         />
     )
 }

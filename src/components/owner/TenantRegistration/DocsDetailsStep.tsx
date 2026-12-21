@@ -55,7 +55,7 @@ export default function DocsDetailsStep({ defaultValues, onSubmit, submitLabel }
                             message: "Pan number must be exactly 10 digits",
                         },
                         pattern: {
-                            value: /^[A-Z0-9]{12}$/,
+                            value: /^[a-zA-Z0-9]{10}$/,
                             message: "Please enter correct pan details",
                         },
                     })} />

@@ -3,6 +3,7 @@ export interface UserDetails {
   m_name?: string
   l_name: string
   role: string
+  ts: Date
 }
 
 export interface ContactDetails {
@@ -60,11 +61,17 @@ export interface TenantAllDetails {
 export interface RoomMasterDetails {
   id: number
   room_no: number
-  flr_no: number
-  add: string
+  flr_no: string
+  add?: string
   build_name: string
   area: number
-  layout: number
+  layout: string
+  meter: {
+    meter_no: string
+    bu_code: number
+    con_type: string
+
+  }
 }
 
 export interface RoomAllotmentInputDetails {
@@ -80,14 +87,13 @@ export interface AllotmentMasterDetails {
   end_date: string
   actual_end_date?: string
   is_active: boolean
-  person_details: {
-    name: string
-  }
+  person_details: TenantAllDetails
   room_details: {
     id: number
     room_no: number
-    flr_no: number
+    flr_no: string
     build_name: string
+    layout: string
   }
   allotment_extra?: {
     id: number
