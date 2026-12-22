@@ -24,6 +24,7 @@ import Payments from "@/pages/tenant/Payments"
 import Complainants from "@/pages/tenant/Complainants"
 import ComplainantsMaster from "@/pages/owner/ComplainantsMaster"
 import CreateComplainantsMaster from "@/pages/owner/ComplainsView/CreateComplainantsMaster"
+import CreateComplainant from "@/pages/tenant/CreateComplainant"
 
 export const router = createBrowserRouter([
   { path: "/", element: <Home /> },
@@ -75,6 +76,7 @@ export const router = createBrowserRouter([
           { path: "/tenant/details", element: <TenantPersonalDetails /> },
           { path: "/tenant/payments", element: <Payments /> },
           { path: "/tenant/complainants", element: <Complainants /> },
+          { path: "/tenant/complainants/add", element: <CreateComplainant /> },
         ],
       },
     ],
