@@ -22,6 +22,7 @@ import AllotmentDetailsView from "@/pages/owner/RoomsView/Allotment/Details/Allo
 import MyLease from "@/pages/tenant/MyLease"
 import TenantPersonalDetails from "@/pages/tenant/TenantPersonalDetails"
 import Payments from "@/pages/tenant/Payments"
+import Complainants from "@/pages/tenant/Complainants"
 
 export const router = createBrowserRouter([
   { path: "/", element: <Home /> },
@@ -71,6 +72,7 @@ export const router = createBrowserRouter([
           { path: "/tenant/lease", element: <MyLease /> },
           { path: "/tenant/details", element: <TenantPersonalDetails /> },
           { path: "/tenant/payments", element: <Payments /> },
+          { path: "/tenant/complainants", element: <Complainants /> },
         ],
       },
     ],

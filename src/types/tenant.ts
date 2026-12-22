@@ -118,3 +118,13 @@ export interface TransactionsDetails {
   is_rent: boolean
   room_details: AllotmentMasterDetails
 }
+
+
+export interface ComplainantsDetails {
+  id: number
+  room_map: number
+  desc?: string
+  is_active: boolean
+  ts: string
+  resolve_date?: string
+}
