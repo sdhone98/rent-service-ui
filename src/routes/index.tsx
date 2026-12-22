@@ -13,7 +13,6 @@ import AppSidebar from "@/components/common/AppSidebar"
 import { ownerNav, tenantNav } from "./navigation"
 import AddRoomMasterDataView from "@/pages/owner/RoomsView/RoomMasterData/AddRoomMasterDataView"
 import RegisterTenantView from "@/pages/owner/TenantsView/RegisterTenantView"
-import Sample from "@/pages/Sample"
 import AddAllotment from "@/pages/owner/RoomsView/Allotment/AddAllotment"
 import CreateTransactionView from "@/pages/owner/TransactionView/CreateTransactionView"
 import TenantDetailsView from "@/pages/owner/TenantsView/Details/TenantDetailsView"
@@ -23,6 +22,8 @@ import MyLease from "@/pages/tenant/MyLease"
 import TenantPersonalDetails from "@/pages/tenant/TenantPersonalDetails"
 import Payments from "@/pages/tenant/Payments"
 import Complainants from "@/pages/tenant/Complainants"
+import ComplainantsMaster from "@/pages/owner/ComplainantsMaster"
+import CreateComplainantsMaster from "@/pages/owner/ComplainsView/CreateComplainantsMaster"
 
 export const router = createBrowserRouter([
   { path: "/", element: <Home /> },
@@ -51,7 +52,8 @@ export const router = createBrowserRouter([
           { path: "/owner/rooms/allotment/:id", element: <AllotmentDetailsView /> },
           { path: "/owner/transactions", element: <Transactions /> },
           { path: "/owner/transactions/add", element: <CreateTransactionView /> },
-          { path: "/owner/sample", element: <Sample /> },
+          { path: "/owner/complainants", element: <ComplainantsMaster /> },
+          { path: "/owner/complainants/add", element: <CreateComplainantsMaster /> },
         ],
       },
     ],
