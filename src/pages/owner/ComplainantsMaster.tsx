@@ -2,24 +2,19 @@ import type { RootState } from "@/app/store"
 import DataTable from "@/components/common/DataTable"
 import DropDown, { type Option } from "@/components/common/DropDown"
 import Page from "@/components/common/Page"
+import { Button } from "@/components/ui/button"
 import { ComplainantsColumns } from "@/features/tenants/ComplainantsColumns"
 import { api } from "@/lib/api"
 import { notifyApiError } from "@/lib/notify"
 import type { AllotmentMasterDetails, ComplainantsDetails } from "@/types/tenant"
-import { Info, Loader2 } from "lucide-react"
+import { Info, Loader2, Plus } from "lucide-react"
 import { useEffect, useState } from "react"
 import { useSelector } from "react-redux"
+import { useNavigate } from "react-router-dom"
 
 export default function ComplainantsMaster() {
 
-  const { buildingNames, roomStatus, allotmentStatus } = useSelector(
-    (state: RootState) => state.masterData.data
-  )
-
-  const buildingNameOptions: Option[] = buildingNames.map((name) => (
-    { label: name, value: name }
-  ))
-
+  const navigate = useNavigate()
   const [loadingRooms, setLoadingRooms] = useState(true)
   const [selectedBuilding, setSelectedBuilding] = useState<string>("All")
   const [allotmentId, setAllotmentId] = useState<number | null>(null)
@@ -31,6 +26,13 @@ export default function ComplainantsMaster() {
   // True from the moment a room is selected until its complaints arrive
   const loadingComplaints = allotmentId != null && loadedId !== allotmentId
 
+  const { buildingNames, roomStatus, allotmentStatus } = useSelector(
+    (state: RootState) => state.masterData.data
+  )
+
+  const buildingNameOptions: Option[] = buildingNames.map((name) => (
+    { label: name, value: name }
+  ))
   const allotmentOptions = allotments.map((i) => ({
     label: `${i.room_details.build_name} - ${i.room_details.room_no}`,
     value: i.id
@@ -52,7 +54,8 @@ export default function ComplainantsMaster() {
         if (!cancelled) {
           setAllotments(res.data)
           if (res.data.length > 0) {
-            setAllotmentId(res.data[0].id)}
+            setAllotmentId(res.data[0].id)
+          }
         }
       } catch (err) {
         if (!cancelled) {
@@ -104,7 +107,14 @@ export default function ComplainantsMaster() {
   const rows = loadingComplaints ? [] : complainants
 
   return (
-    <Page title="Complainants">
+    <Page title="Complainants"
+      actions={
+        <Button onClick={() => navigate("/owner/complainants/add")}>
+          <Plus />
+          Add
+        </Button>
+      }
+    >
       <div className="flex min-w-0 flex-col gap-3">
         {allotments.length > 0 && (
           <div
