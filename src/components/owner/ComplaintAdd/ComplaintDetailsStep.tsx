@@ -1,8 +1,10 @@
 import FormField from "@/components/common/FormField"
 import StepActions from "@/components/common/StepActions"
+import { Label } from "@/components/ui/label"
+import { Switch } from "@/components/ui/switch"
 import { Textarea } from "@/components/ui/textarea"
 import type { ComplaintInputDetails } from "@/types/complaint"
-import { useForm } from "react-hook-form"
+import { Controller, useForm } from "react-hook-form"
 
 interface Props {
     defaultValues: Partial<ComplaintInputDetails>
@@ -15,6 +17,7 @@ interface Props {
 export default function ComplaintDetailsStep({ defaultValues, onSubmit, onBack, submitLabel }: Props) {
     const {
         register,
+        control,
         handleSubmit,
         formState: { errors, isSubmitting },
     } = useForm<ComplaintInputDetails>({ defaultValues })
@@ -29,6 +32,22 @@ export default function ComplaintDetailsStep({ defaultValues, onSubmit, onBack, 
                     {...register("desc")}
                 />
             </FormField>
+
+            <Controller
+                key={"is_active"}
+                name={"is_active"}
+                control={control}
+                render={({ field }) => (
+                    <div className="flex items-center justify-between rounded-full border p-3">
+                        <Label htmlFor={"is_active"}>{"Complaint Status"}</Label>
+                        <Switch
+                            id={"is_active"}
+                            checked={field.value}
+                            onCheckedChange={field.onChange}
+                        />
+                    </div>
+                )}
+            />
             <StepActions onBack={onBack} submitLabel={submitLabel} loading={isSubmitting} />
         </form>
     )

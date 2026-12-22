@@ -25,7 +25,7 @@ export default function CreateComplainantsMaster() {
     const [allotments, setAllotments] = useState<AllotmentMasterDetails[]>([])
 
 
-    const { buildingNames, roomStatus, allotmentStatus } = useSelector(
+    const { buildingNames } = useSelector(
         (state: RootState) => state.masterData.data
     )
 

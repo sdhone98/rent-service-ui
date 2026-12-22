@@ -30,9 +30,7 @@ export const ComplainantsColumns: Column<ComplainantsDetails>[] = [
         header: "Status",
         searchText: (t) => `${t.is_active}`,
         cell: (t) => (
-            t.is_active ? (
-                <div className="font-medium">{t.is_active ? "Un-Resolved" : "Resolved"}</div>
-            ) : dash
+            <div className="font-medium">{t.is_active ? "Un-Resolved" : "Resolved"}</div>
         ),
     },
     {

@@ -26,7 +26,7 @@ export default function ComplainantsMaster() {
   // True from the moment a room is selected until its complaints arrive
   const loadingComplaints = allotmentId != null && loadedId !== allotmentId
 
-  const { buildingNames, roomStatus, allotmentStatus } = useSelector(
+  const { buildingNames } = useSelector(
     (state: RootState) => state.masterData.data
   )
 
@@ -163,6 +163,7 @@ export default function ComplainantsMaster() {
             loading={loadingComplaints}
             searchPlaceholder="Search by description..."
             emptyMessage="No complaints for this room yet."
+            onRowClick={(t) => navigate(`/owner/complainants/${t.id}`)}
           />
         )}
       </div>
