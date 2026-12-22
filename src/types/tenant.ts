@@ -88,13 +88,7 @@ export interface AllotmentMasterDetails {
   actual_end_date?: string
   is_active: boolean
   person_details: TenantAllDetails
-  room_details: {
-    id: number
-    room_no: number
-    flr_no: string
-    build_name: string
-    layout: string
-  }
+  room_details: RoomMasterDetails
   allotment_extra?: {
     id: number
     agg_available: boolean
@@ -123,4 +117,14 @@ export interface TransactionsDetails {
   ts: string
   is_rent: boolean
   room_details: AllotmentMasterDetails
+}
+
+
+export interface ComplainantsDetails {
+  id: number
+  room_map: number
+  desc?: string
+  is_active: boolean
+  ts: string
+  resolve_date?: string
 }

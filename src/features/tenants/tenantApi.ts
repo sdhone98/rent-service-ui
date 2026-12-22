@@ -1,11 +1,6 @@
 import { api } from "@/lib/api"
 import type { AddressDetails, ContactDetails, DocsDetails, TenantAllDetails, UserDetails } from "@/types/tenant"
 
-// export async function getAllTenantDetails() {
-//   const res = await api.get("/worker/users/")
-//   return { id: res.data, message: res.message }
-// }
-
 interface TenantQueryParams {
   is_active?: boolean
 }
