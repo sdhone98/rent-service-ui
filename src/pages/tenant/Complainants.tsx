@@ -5,10 +5,12 @@ import { ComplainantsColumns } from "@/features/tenants/ComplainantsColumns"
 import { api } from "@/lib/api"
 import { notifyApiError } from "@/lib/notify"
 import type { AllotmentMasterDetails, ComplainantsDetails } from "@/types/tenant"
-import { HomeIcon, Info, Loader2 } from "lucide-react"
+import { HomeIcon, Info, Loader2, Plus } from "lucide-react"
 import { useEffect, useState } from "react"
+import { useNavigate } from "react-router-dom"
 
 export default function Complainants() {
+  const navigate = useNavigate()
   const [loadingRooms, setLoadingRooms] = useState(true)
   const [allotmentId, setAllotmentId] = useState<number | null>(null)
   const [allotments, setAllotments] = useState<AllotmentMasterDetails[]>([])
@@ -83,7 +85,14 @@ export default function Complainants() {
   const rows = loadingComplaints ? [] : complainants
 
   return (
-    <Page title="Complainants">
+    <Page title="Complainants"
+      actions={
+        <Button onClick={() => navigate("/tenant/complainants/add")}>
+          <Plus />
+          Add
+        </Button>
+      }
+    >
       <div className="flex min-w-0 flex-col gap-3">
 
         {/* Room picker: scrolls sideways on small screens instead of overflowing */}
