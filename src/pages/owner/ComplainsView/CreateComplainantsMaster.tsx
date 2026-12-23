@@ -19,7 +19,7 @@ export default function CreateComplainantsMaster() {
     const navigate = useNavigate()
     const [step, setStep] = useState(0)
     const [loading, setLoading] = useState(true)
-    const [complaint, setComplaint] = useState<Partial<ComplaintInputDetails>>({})
+    const [complaint, setComplaint] = useState<Partial<ComplaintInputDetails>>({ is_active: true })
     const [selectedBuilding, setSelectedBuilding] = useState<string>("All")
     const [allotmentId, setAllotmentId] = useState<number | null>(null)
     const [allotments, setAllotments] = useState<AllotmentMasterDetails[]>([])
@@ -32,6 +32,7 @@ export default function CreateComplainantsMaster() {
     const buildingNameOptions: Option[] = buildingNames.map((name) => (
         { label: name, value: name }
     ))
+
     const allotmentOptions = allotments.map((i) => ({
         label: `${i.room_details.build_name} - ${i.room_details.room_no}`,
         value: i.id
@@ -109,7 +110,8 @@ export default function CreateComplainantsMaster() {
                 <ComplaintDetailsStep
                     defaultValues={complaint}
                     onSubmit={saveComplaint}
-                    submitLabel="Finish"
+                    submitLabel="Submit"
+                    statusUpdate={false}
 
                 />
             </div>

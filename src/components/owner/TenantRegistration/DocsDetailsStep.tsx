@@ -61,9 +61,9 @@ export default function DocsDetailsStep({ defaultValues, onSubmit, submitLabel }
                     })} />
             </FormField>
             <FormField label="Voter Number (optional)" htmlFor="voter_no" error={errors.voter_no?.message}>
-                <Input id="voter_no" 
-                style={{ textTransform: "uppercase" }}
-                {...register("voter_no")} />
+                <Input id="voter_no"
+                    style={{ textTransform: "uppercase" }}
+                    {...register("voter_no")} />
             </FormField>
             <StepActions submitLabel={submitLabel} loading={isSubmitting} />
         </form>

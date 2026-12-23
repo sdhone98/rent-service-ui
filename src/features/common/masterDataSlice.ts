@@ -9,6 +9,7 @@ export interface MasterData {
     paymentModes: string[]
     roomStatus: string[]
     allotmentStatus: string[]
+    complaintStatus: string[]
     floors: string[]
 }
 
@@ -21,6 +22,7 @@ interface MasterDataResponse {
     payment_modes: string[]
     room_status: string[]
     allotment_status: string[]
+    complaint_status: string[]
     floors: string[]
     errors: unknown
 }
@@ -39,6 +41,7 @@ const initialState: MasterDataState = {
         paymentModes: [],
         roomStatus: [],
         allotmentStatus: [],
+        complaintStatus: [],
         floors: [],
     },
     status: "idle",
@@ -69,6 +72,7 @@ export const fetchMasterData = createAsyncThunk<
                 paymentModes: data.payment_modes,
                 roomStatus: data.room_status,
                 allotmentStatus: data.allotment_status,
+                complaintStatus: data.complaint_status,
                 floors: data.floors,
             }
 

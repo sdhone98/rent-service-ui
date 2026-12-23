@@ -1,5 +1,7 @@
 import type { Column } from "@/components/common/DataTable";
+import { Badge } from "@/components/ui/badge";
 import type { ComplainantsDetails } from "@/types/tenant";
+import { BadgeCheckIcon, BadgeExclamationPoint } from "lucide-react";
 
 const formatDate = (iso: string) =>
     new Intl.DateTimeFormat("en-IN", { dateStyle: "medium" }).format(new Date(iso))
@@ -30,7 +32,11 @@ export const ComplainantsColumns: Column<ComplainantsDetails>[] = [
         header: "Status",
         searchText: (t) => `${t.is_active}`,
         cell: (t) => (
-            <div className="font-medium">{t.is_active ? "Un-Resolved" : "Resolved"}</div>
+            <Badge
+                variant={t?.is_active ? "destructive" : "secondary"}
+            >{t.is_active ? <BadgeExclamationPoint /> :
+                <BadgeCheckIcon />}{t.is_active ? "Un-Resolved" : "Resolved"}
+                </Badge>
         ),
     },
     {

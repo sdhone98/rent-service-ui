@@ -89,6 +89,7 @@ export default function CreateComplainant() {
                         defaultValues={complaint}
                         onSubmit={saveComplaint}
                         submitLabel="Finish"
+                        statusUpdate={false}
                     />
                 </div>
             </div>

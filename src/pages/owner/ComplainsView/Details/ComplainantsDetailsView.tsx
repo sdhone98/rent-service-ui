@@ -1,15 +1,15 @@
 import Page from "@/components/common/Page";
 import ComplaintDetailsStep from "@/components/owner/ComplaintAdd/ComplaintDetailsStep";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
-import { Switch } from "@/components/ui/switch";
 import { Textarea } from "@/components/ui/textarea";
 import { getComplaintDetails, updateComplaintDetails } from "@/features/owner/ownerApi";
 import { notify, notifyApiError } from "@/lib/notify";
 import type { ComplainantsDetails } from "@/types/tenant";
 import axios from "axios";
-import { ArrowLeft, Check, Pencil, Trash2 } from "lucide-react"
+import { ArrowLeft, BadgeCheckIcon, BadgeExclamationPoint, Check, Pencil, Trash2 } from "lucide-react"
 import { useCallback, useEffect, useState, type ReactNode } from "react"
 import { useNavigate, useParams } from "react-router-dom"
 
@@ -115,33 +115,34 @@ export default function AllotmentDetailsView() {
                         <ComplaintDetailsStep
                             defaultValues={{
                                 desc: complaint?.desc,
-                                is_active:complaint?.is_active
+                                is_active: complaint?.is_active
 
 
                             }}
                             submitLabel="Save changes"
                             onSubmit={(v) => save(() => updateComplaintDetails(Number(complaintId), v), "Could not update complaint details")}
+                            statusUpdate={true}
                         />
                     ) : (
                         <dl>
-
-                            <div className="grid gap-3 sm:grid-cols-2 mb-4">
-                                <div className="flex items-center justify-between rounded-full border p-3">
-
-                                    <Label>Complaint Status</Label>
-                                    <Switch
-                                        checked={Boolean(complaint?.is_active)}
-                                    />
-                                </div>
-                            </div>
+                            <Row
+                                label="Complaint Status"
+                                value={
+                                    <Badge
+                                        variant={complaint?.is_active ? "destructive" : "secondary"}
+                                    >{complaint?.is_active ? <BadgeExclamationPoint /> :
+                                        <BadgeCheckIcon />}{complaint?.is_active ? "Un-Resolved" : "Resolved"}
+                                    </Badge>
+                                }
+                            />
                             <Row label="Complaint Date" value={formatDateTime(complaint?.ts)} />
-                            <Row label="Resolved Date" value={formatDateTime(complaint?.resolve_date)} />
-                            <Label className="pb-2">Description / notes</Label>
+                            <Row label="Complaint Resolve Date" value={formatDateTime(complaint?.resolve_date)} />
+                            <Label className="py-2 font-thin text-muted-foreground">Description / notes</Label>
                             <Textarea
                                 id="desc"
                                 rows={4}
                                 value={complaint?.desc}
-                                contentEditable={true}
+                                contentEditable={false}
                             />
 
                         </dl>

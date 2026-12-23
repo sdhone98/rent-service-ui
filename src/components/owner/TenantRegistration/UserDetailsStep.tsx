@@ -20,19 +20,19 @@ export default function UserDetailsStep({ defaultValues, onSubmit, submitLabel }
 
     return (
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-            <FormField label="first name" htmlFor="f_name" error={errors.f_name?.message}>
+            <FormField label="First name" htmlFor="f_name" error={errors.f_name?.message}>
                 <Input id="f_name"
-                    style={{ textTransform: "uppercase" }}
+                    style={{ textTransform: "capitalize" }}
                     {...register("f_name", { required: "First name is required" })} />
             </FormField>
-            <FormField label="middle name" htmlFor="m_name" error={errors.m_name?.message}>
+            <FormField label="Middle name (optional)" htmlFor="m_name" error={errors.m_name?.message}>
                 <Input id="m_name"
-                    style={{ textTransform: "uppercase" }}
-                    {...register("m_name", { required: "Middle name is required" })} />
+                    style={{ textTransform: "capitalize" }}
+                    {...register("m_name")} />
             </FormField>
-            <FormField label="last name" htmlFor="l_name" error={errors.l_name?.message}>
+            <FormField label="Last name" htmlFor="l_name" error={errors.l_name?.message}>
                 <Input id="l_name"
-                    style={{ textTransform: "uppercase" }}
+                    style={{ textTransform: "capitalize" }}
                     {...register("l_name", { required: "Last name is required" })} />
             </FormField>
             <StepActions submitLabel={submitLabel} loading={isSubmitting} />

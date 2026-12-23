@@ -11,10 +11,11 @@ interface Props {
     onSubmit: (values: ComplaintInputDetails) => Promise<void>
     onBack?: () => void
     submitLabel?: string
+    statusUpdate: boolean
 }
 
 
-export default function ComplaintDetailsStep({ defaultValues, onSubmit, onBack, submitLabel }: Props) {
+export default function ComplaintDetailsStep({ defaultValues, onSubmit, onBack, submitLabel, statusUpdate = false }: Props) {
     const {
         register,
         control,
@@ -24,16 +25,8 @@ export default function ComplaintDetailsStep({ defaultValues, onSubmit, onBack, 
 
     return (
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-            <FormField label="Description / notes" htmlFor="desc" error={errors.desc?.message}>
-                <Textarea
-                    id="desc"
-                    rows={5}
-                    placeholder="please add issue that you were facing..."
-                    {...register("desc")}
-                />
-            </FormField>
 
-            <Controller
+            {statusUpdate && (<Controller
                 key={"is_active"}
                 name={"is_active"}
                 control={control}
@@ -47,7 +40,15 @@ export default function ComplaintDetailsStep({ defaultValues, onSubmit, onBack, 
                         />
                     </div>
                 )}
-            />
+            />)}
+            {!statusUpdate && (<FormField label="Description / notes" htmlFor="desc" error={errors.desc?.message}>
+                <Textarea
+                    id="desc"
+                    rows={5}
+                    placeholder="please add issue that you were facing..."
+                    {...register("desc")}
+                />
+            </FormField>)}
             <StepActions onBack={onBack} submitLabel={submitLabel} loading={isSubmitting} />
         </form>
     )
