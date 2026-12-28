@@ -20,8 +20,7 @@ export default function LoginPage() {
     e.preventDefault()
     const res = await dispatch(loginUser({ username, password }))
     if (loginUser.fulfilled.match(res)) {
-      dispatch(fetchMasterData()),
-        navigate(roleHome(res.payload.role),
+      navigate(roleHome(res.payload.role),
           { replace: true })
     }
   }

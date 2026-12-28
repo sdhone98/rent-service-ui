@@ -1,6 +1,7 @@
 
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit"
 import { api, getErrorMessage } from "@/lib/api"
+import { logout } from "@/features/auth/authSlice"
 
 // Master Data Interface
 export interface MasterData {
@@ -48,40 +49,39 @@ const initialState: MasterDataState = {
     error: null,
 }
 
+
 // Fetch Master Data
 export const fetchMasterData = createAsyncThunk<
-    MasterData,
-    void,
-    { rejectValue: string }
+  MasterData,
+  void,
+  { rejectValue: string; state: { masterData: MasterDataState } }
 >(
-    "masterData/fetchMasterData",
-    async (_, { rejectWithValue }) => {
-        try {
-            const res = await api.get<MasterDataResponse>(
-                "/worker/master-data/",
-                {
-                    showLoader: false,
-                }
-            )
+  "masterData/fetchMasterData",
+  async (_, { rejectWithValue }) => {
+    try {
+      const res = await api.get<MasterDataResponse>("/worker/master-data/", { showLoader: false })
+      const data = res.data
 
-            const data = res.data
-
-            return {
-                buildingNames: data.building_names,
-                roomLayouts: data.room_layouts,
-                paymentModes: data.payment_modes,
-                roomStatus: data.room_status,
-                allotmentStatus: data.allotment_status,
-                complaintStatus: data.complaint_status,
-                floors: data.floors,
-            }
-
-        } catch (err) {
-            return rejectWithValue(
-                getErrorMessage(err, "Unable to fetch master data")
-            )
-        }
+      return {
+        buildingNames: data.building_names,
+        roomLayouts: data.room_layouts,
+        paymentModes: data.payment_modes,
+        roomStatus: data.room_status,
+        allotmentStatus: data.allotment_status,
+        complaintStatus: data.complaint_status,
+        floors: data.floors,
+      }
+    } catch (err) {
+      return rejectWithValue(getErrorMessage(err, "Unable to fetch master data"))
     }
+  },
+  {
+    // Don't refetch if it's already loaded or loading. A failed attempt can retry.
+    condition: (_, { getState }) => {
+      const { status } = getState().masterData
+      return status !== "succeeded" && status !== "loading"
+    },
+  }
 )
 
 // Slice
@@ -110,6 +110,9 @@ const masterDataSlice = createSlice({
                 state.status = "failed"
                 state.error = action.payload ?? "Failed to fetch master data"
             })
+            .addCase(logout, () => initialState)     // wipe on logout, session expiry, idle timeout
+
+            
     },
 })
 
