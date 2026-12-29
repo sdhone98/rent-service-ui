@@ -1,0 +1,26 @@
+name: Deploy frontend
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npm run build
+      - uses: aws-actions/configure-aws-credentials@v5
+        with:
+          role-to-assume: arn:aws:iam::ACCOUNT_ID:role/YOUR_ROLE
+          aws-region: ap-south-1
+      - run: aws s3 sync dist/ s3://YOUR_BUCKET --delete
+      - run: aws cloudfront create-invalidation --distribution-id DIST_ID --paths "/*"
