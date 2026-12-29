@@ -15,6 +15,7 @@ export default function Complainants() {
   const [allotmentId, setAllotmentId] = useState<number | null>(null)
   const [allotments, setAllotments] = useState<AllotmentMasterDetails[]>([])
   const [complainants, setComplainants] = useState<ComplainantsDetails[]>([])
+  
   // The allotment whose complaints request has finished (success or error)
   const [loadedId, setLoadedId] = useState<number | null>(null)
 
