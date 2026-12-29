@@ -147,7 +147,6 @@ export default function AddAllotment() {
           <RentalDetailsStep
             defaultValues={rental}
             onSubmit={saveRental}
-            onBack={goBack}
             submitLabel="Finish"
           />
         )}

@@ -3,6 +3,7 @@ import type { TransactionsDetails } from "@/types/tenant";
 
 const formatDate = (iso: string) =>
     new Intl.DateTimeFormat("en-IN", { dateStyle: "medium" }).format(new Date(iso))
+
 const dash = <span className="text-muted-foreground">—</span>
 
 export const transactionsColumns: Column<TransactionsDetails>[] = [
@@ -37,9 +38,10 @@ export const transactionsColumns: Column<TransactionsDetails>[] = [
         ),
     },
     {
-        header: "Payment Data",
+        header: "Payment Date",
         cell: (t) => formatDate(t.ts),
-    },{
+    },
+    {
         header: "Payment Mode",
         searchText: (t) => `${t.payment_mode}`,
         cell: (t) => (
@@ -47,13 +49,19 @@ export const transactionsColumns: Column<TransactionsDetails>[] = [
                 <div className="font-medium">{t.payment_mode}</div>
             ) : dash
         ),
-    },{
+    },
+    {
         header: "Comment",
         searchText: (t) => `${t.comment}`,
-        className: "min-w-56",
+        className: "min-w-40 max-w-48",
         cell: (t) => (
             t.comment ? (
-                <div className="font-medium text-wrap">{t.comment}</div>
+                <div
+                    className="font-medium truncate max-w-48"
+                    title={t.comment}
+                >
+                    {t.comment}
+                </div>
             ) : dash
         ),
     }

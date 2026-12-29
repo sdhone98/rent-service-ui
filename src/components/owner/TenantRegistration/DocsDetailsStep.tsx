@@ -55,15 +55,15 @@ export default function DocsDetailsStep({ defaultValues, onSubmit, submitLabel }
                             message: "Pan number must be exactly 10 digits",
                         },
                         pattern: {
-                            value: /^[A-Z0-9]{12}$/,
+                            value: /^[a-zA-Z0-9]{10}$/,
                             message: "Please enter correct pan details",
                         },
                     })} />
             </FormField>
             <FormField label="Voter Number (optional)" htmlFor="voter_no" error={errors.voter_no?.message}>
-                <Input id="voter_no" 
-                style={{ textTransform: "uppercase" }}
-                {...register("voter_no")} />
+                <Input id="voter_no"
+                    style={{ textTransform: "uppercase" }}
+                    {...register("voter_no")} />
             </FormField>
             <StepActions submitLabel={submitLabel} loading={isSubmitting} />
         </form>

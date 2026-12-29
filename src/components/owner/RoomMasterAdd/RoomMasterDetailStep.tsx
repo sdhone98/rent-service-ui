@@ -1,11 +1,10 @@
 import FormField from "@/components/common/FormField";
 import type { RoomMasterInputDetails } from "@/types/roomMaster";
 import { Controller, useForm } from "react-hook-form";
-import DropDown, { type Option } from "@/components/common/DropDown"
+import DropDown from "@/components/common/DropDown"
 import { Input } from "@/components/ui/input";
-import { useSelector } from "react-redux";
-import type { RootState } from "@/app/store";
 import StepActions from "@/components/common/StepActions";
+import { useAppSelector } from "@/app/hooks";
 
 interface Props {
     defaultValues: Partial<RoomMasterInputDetails>
@@ -26,23 +25,8 @@ export default function RoomMasterDetailStep({
         formState: { errors, isSubmitting },
     } = useForm<RoomMasterInputDetails>({ defaultValues })
 
-    const {
-        buildingNames,
-        roomLayouts,
-        paymentModes,
-        roomStatus,
-    } = useSelector((state: RootState) => state.masterData.data)
-
-    const buildingNameOptions: Option[] = buildingNames
-        .filter((name) => name !== "ALL")
-        .map((name) => ({
-            label: name,
-            value: name
-        }))
-
-    const roomLayoutOptions: Option[] = roomLayouts.map((name) => (
-        { label: name, value: name }
-    ))
+    const { data: master, status } = useAppSelector((s) => s.masterData)
+    const masterLoading = status === "idle" || status === "loading"
 
     return (
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
@@ -52,7 +36,21 @@ export default function RoomMasterDetailStep({
             </FormField>
 
             <FormField label="Floor" htmlFor="flr_no" error={errors.flr_no?.message}>
-                <Input id="flr_no" type="number" {...register("flr_no", { required: "Floor required" })} />
+                <Controller
+                    name="flr_no"
+                    control={control}
+                    rules={{ required: "Floor required" }}
+                    render={({ field }) => (
+                        <DropDown
+                            id="flr_no"
+                            options={master.floors.map((f) => ({ value: f, label: f }))}
+                            value={field.value ?? null}
+                            onChange={field.onChange}
+                            placeholder={masterLoading ? "Loading..." : "Select Floor"}
+                            disabled={masterLoading}
+                        />
+                    )}
+                />
             </FormField>
 
             <FormField label="Building" htmlFor="build_name" error={errors.build_name?.message}>
@@ -63,10 +61,11 @@ export default function RoomMasterDetailStep({
                     render={({ field }) => (
                         <DropDown
                             id="build_name"
-                            options={buildingNameOptions}
+                            options={master.buildingNames.map((b) => ({ value: b, label: b }))}
                             value={field.value ?? null}
                             onChange={field.onChange}
-                            placeholder="Select Building"
+                            placeholder={masterLoading ? "Loading..." : "Select Building"}
+                            disabled={masterLoading}
                         />
                     )}
                 />
@@ -82,10 +81,11 @@ export default function RoomMasterDetailStep({
                     render={({ field }) => (
                         <DropDown
                             id="layout"
-                            options={roomLayoutOptions}
+                            options={master.roomLayouts.map((l) => ({ value: l, label: l }))}
                             value={field.value ?? null}
                             onChange={field.onChange}
-                            placeholder="Select Layout"
+                            placeholder={masterLoading ? "Loading..." : "Select Layout"}
+                            disabled={masterLoading}
                         />
                     )}
                 />

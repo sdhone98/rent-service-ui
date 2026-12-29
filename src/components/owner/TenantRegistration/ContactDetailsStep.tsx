@@ -50,8 +50,8 @@ export default function ContactDetailsStep({ defaultValues, onSubmit, submitLabe
       <FormField label="Phone" htmlFor="phone" error={errors.phn_no?.message}>
         <Input
           id="phone"
-          type="tel"
-          placeholder="98765 43210"
+          inputMode="numeric"
+          maxLength={10}
           {...register("phn_no", {
             required: "Phone is required",
             pattern: PHONE_RULE,
@@ -62,8 +62,8 @@ export default function ContactDetailsStep({ defaultValues, onSubmit, submitLabe
       <FormField label="Alternate Phone (optional)" htmlFor="alt_phone" error={errors.alt_phn_no?.message}>
         <Input
           id="alt_phone"
-          type="tel"
-          placeholder="98765 43210"
+          inputMode="numeric"
+          maxLength={10}
           {...register("alt_phn_no", { pattern: PHONE_RULE })}
         />
       </FormField>

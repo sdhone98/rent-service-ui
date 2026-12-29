@@ -1,6 +1,6 @@
 export interface RoomMasterInputDetails {
     room_no: number
-    flr_no: number
+    flr_no: string
     build_name: string
     area: number
     layout: string

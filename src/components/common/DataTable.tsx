@@ -22,12 +22,15 @@ interface DataTableProps<T> {
   pageSize?: number
   searchPlaceholder?: string
   emptyMessage?: string
+  onRowClick?: (row: T) => void
+
 }
 
 export default function DataTable<T>({
   columns,
   data,
   rowKey,
+  onRowClick,
   loading = false,
   pageSize = 10,
   searchPlaceholder = "Search...",
@@ -90,7 +93,23 @@ export default function DataTable<T>({
 
             {!loading &&
               rows.map((row) => (
-                <TableRow key={rowKey(row)}>
+                <TableRow
+                  key={rowKey(row)}
+                  onClick={onRowClick ? () => onRowClick(row) : undefined}
+                  onKeyDown={
+                    onRowClick
+                      ? (e) => {
+                        // only when the row itself is focused, not a button inside it
+                        if (e.target === e.currentTarget && (e.key === "Enter" || e.key === " ")) {
+                          e.preventDefault()
+                          onRowClick(row)
+                        }
+                      }
+                      : undefined
+                  }
+                  tabIndex={onRowClick ? 0 : undefined}
+                  className={cn(onRowClick && "cursor-pointer")}
+                >
                   {columns.map((c) => (
                     <TableCell key={c.header} className={cn("align-top", c.className)}>
                       {c.cell(row)}

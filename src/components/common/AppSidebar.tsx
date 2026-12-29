@@ -35,6 +35,15 @@ export default function AppSidebar({ label, homeUrl, items }: AppSidebarProps) {
     navigate("/", { replace: true })
   }
 
+const displayName = user?.name || user?.username || "User";
+
+const words = displayName.trim().split(/\s+/).filter(Boolean);
+
+const initials =
+  words.length > 1
+    ? `${words[0][0]}${words[words.length - 1][0]}`.toUpperCase()
+    : words[0]?.[0]?.toUpperCase() || "U";
+
   return (
     <Sidebar collapsible="icon">
       <SidebarHeader className="h-14 justify-center border-b px-4">
@@ -67,21 +76,24 @@ export default function AppSidebar({ label, homeUrl, items }: AppSidebarProps) {
 
       <SidebarFooter className="border-t">
         <SidebarMenu>
+          {/* User card */}
           <SidebarMenuItem>
-            <div className="flex items-center truncate px-2 py-1 gap-1 group-data-[collapsible=icon]:hidden">
-              <div>
-                <User size={32} />
+            <div
+              title={displayName}
+              className="flex items-center gap-2 rounded-md p-2 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:p-0 hover:cursor-default"
+            >
+              <div className="flex size-9 shrink-0 items-center justify-center rounded-full bg-accent text-sm font-bold text-accent-foreground]">
+                {initials}
               </div>
-              <div>
-                <div className="flex items-center text-sm text-sidebar-accent-foreground">
-                  {user?.name ?? user?.role}
-                </div>
-                <div className="text-xs text-muted-foreground">
-                  {user?.role ?? user?.role}
-                </div>
+
+              <div className="min-w-0 flex-1 group-data-[collapsible=icon]:hidden">
+                <p className="truncate text-sm font-semibold leading-tight">{displayName}</p>
+                <p className="truncate text-xs capitalize text-muted-foreground">{user?.role}</p>
               </div>
             </div>
           </SidebarMenuItem>
+
+          {/* Logout */}
           <SidebarMenuItem>
             <SidebarMenuButton tooltip="Logout" onClick={onLogout}>
               <LogOut />
