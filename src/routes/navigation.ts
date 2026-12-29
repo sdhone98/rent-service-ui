@@ -1,4 +1,4 @@
-import { Building2, CircleUserRound, FileText, Home, LayoutDashboard, MessageSquareExclamationPoint, Receipt, Users, Wallet } from "lucide-react"
+import { Building2, CircleUserRound, FileText, LayoutDashboard, MessageSquareExclamationPoint, Receipt, Users, Wallet } from "lucide-react"
 import type { NavItem } from "@/components/common/AppSidebar"
 
 export const ownerNav: NavItem[] = [

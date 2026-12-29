@@ -17,7 +17,7 @@ export async function createRoomMaster(payload: RoomMasterInputDetails) {
 
 
 export const updateRoomMaster = (id: number, v: RoomMasterInputDetails) =>
-    api.patch<RoomMasterDetails>(`/worker/room-master/${id}/`, { showLoader: false })
+    api.patch<RoomMasterDetails>(`/worker/room-master/${id}/`, v, { showLoader: false })
 
 export const deleteRoomMaster = (id: number) =>
     api.delete<RoomMasterDetails>(`/worker/room-master/${id}/`, { showLoader: false })

@@ -1,6 +1,6 @@
 import type { LucideIcon } from "lucide-react"
 import { Link, useLocation, useNavigate } from "react-router-dom"
-import { Building2, LogOut, User } from "lucide-react"
+import { Building2, LogOut } from "lucide-react"
 import { useAppDispatch, useAppSelector } from "@/app/hooks"
 import { logout } from "@/features/auth/authSlice"
 import {
@@ -21,7 +21,7 @@ interface AppSidebarProps {
   items: NavItem[]
 }
 
-export default function AppSidebar({ label, homeUrl, items }: AppSidebarProps) {
+export default function AppSidebar({ homeUrl, items }: AppSidebarProps) {
   const { pathname } = useLocation()
   const navigate = useNavigate()
   const dispatch = useAppDispatch()

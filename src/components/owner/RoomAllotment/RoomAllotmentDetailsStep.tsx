@@ -23,9 +23,8 @@ const toApiString = (d?: Date) => (d ? format(d, "yyyy-MM-dd") : "")
 export default function AllotmentDetailsStep({
     defaultValues, rooms, persons, optionsLoading, onSubmit, onBack, submitLabel,
 }: Props) {
-    
+
     const {
-        register,
         control,
         handleSubmit,
         formState: { errors, isSubmitting },
