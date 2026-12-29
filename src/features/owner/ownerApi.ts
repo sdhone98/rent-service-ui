@@ -2,7 +2,7 @@ import { api } from "@/lib/api";
 import type { AllotmentDetails, AllotmentExtraDetails, RentalDetails } from "@/types/allotment";
 import type { ComplaintInputDetails } from "@/types/complaint";
 import type { MeterInputDetails, RoomMasterInputDetails } from "@/types/roomMaster";
-import type { AllotmentMasterDetails, RoomAllotmentInputDetails, RoomMasterDetails } from "@/types/tenant";
+import type { AllotmentMasterDetails, ComplainantsDetails, RoomAllotmentInputDetails, RoomMasterDetails } from "@/types/tenant";
 import type { TransactionInputDetails } from "@/types/transactions";
 
 
@@ -61,5 +61,12 @@ export const updateRentalDetails = (id: number, payload: RentalDetails) =>
 export const saveTransactionDetails = (id: number, payload: TransactionInputDetails) =>
     api.post(`/worker/room-master/room-allotments/${id}/transaction/`, payload)
 
+
+export const getComplaintDetails = (id: number) =>
+    api.get<ComplainantsDetails>(`/worker/complainant/${id}/`)
+
 export const saveComplaintDetails = (id: number, payload: ComplaintInputDetails) =>
     api.post(`/worker/room-allotments/${id}/complainant/`, payload)
+
+export const updateComplaintDetails = (id: number, payload: ComplaintInputDetails) =>
+    api.patch(`/worker/complainant/${id}/`, payload)

@@ -110,7 +110,7 @@ export default function AllotmentDetailsView() {
                     )}
                     <Button variant="destructive" onClick={() => setConfirmOpen(true)}>
                         <Trash2 />
-                        Delete
+                        De Allotment
                     </Button>
                 </div>
             }
@@ -123,7 +123,8 @@ export default function AllotmentDetailsView() {
                         <Row label="Building" value={allotment?.room_details.build_name} />
                         <Row label="Room No" value={allotment?.room_details.room_no} />
                         <Row label="Floor" value={allotment?.room_details.flr_no} />
-                        <Row label="Floor" value={allotment?.room_details.flr_no} />
+                        <Row label="Area" value={allotment?.room_details.area} />
+                        <Row label="Address" value={allotment?.room_details.add} />
                     </dl>
                 </Section>
 

@@ -1,6 +1,6 @@
-import type { RootState } from "@/app/store"
+import { useAppSelector } from "@/app/hooks"
 import DataTable from "@/components/common/DataTable"
-import DropDown, { type Option } from "@/components/common/DropDown"
+import DropDown from "@/components/common/DropDown"
 import Page from "@/components/common/Page"
 import { Button } from "@/components/ui/button"
 import { ComplainantsColumns } from "@/features/tenants/ComplainantsColumns"
@@ -9,7 +9,6 @@ import { notifyApiError } from "@/lib/notify"
 import type { AllotmentMasterDetails, ComplainantsDetails } from "@/types/tenant"
 import { Info, Loader2, Plus } from "lucide-react"
 import { useEffect, useState } from "react"
-import { useSelector } from "react-redux"
 import { useNavigate } from "react-router-dom"
 
 export default function ComplainantsMaster() {
@@ -26,13 +25,9 @@ export default function ComplainantsMaster() {
   // True from the moment a room is selected until its complaints arrive
   const loadingComplaints = allotmentId != null && loadedId !== allotmentId
 
-  const { buildingNames, roomStatus, allotmentStatus } = useSelector(
-    (state: RootState) => state.masterData.data
-  )
+  const { data: master, status } = useAppSelector((s) => s.masterData)
+  const masterLoading = status === "idle" || status === "loading"
 
-  const buildingNameOptions: Option[] = buildingNames.map((name) => (
-    { label: name, value: name }
-  ))
   const allotmentOptions = allotments.map((i) => ({
     label: `${i.room_details.build_name} - ${i.room_details.room_no}`,
     value: i.id
@@ -121,11 +116,12 @@ export default function ComplainantsMaster() {
             className="grid w-full gap-2 md:flex md:w-auto md:justify-end grid-cols-2"
           >
             <DropDown
-              placeholder="Select Building"
-              options={buildingNameOptions}
+              options={master.buildingNames.map((b) => ({ value: b, label: b }))}
               value={selectedBuilding}
               onChange={(value) => setSelectedBuilding(String(value))}
               className="max-w-58"
+              placeholder={masterLoading ? "Loading..." : "Select Building"}
+              disabled={masterLoading}
             />
 
             <DropDown
@@ -163,6 +159,7 @@ export default function ComplainantsMaster() {
             loading={loadingComplaints}
             searchPlaceholder="Search by description..."
             emptyMessage="No complaints for this room yet."
+            onRowClick={(t) => navigate(`/owner/complainants/${t.id}`)}
           />
         )}
       </div>

@@ -1,3 +1,4 @@
 export interface ComplaintInputDetails {
-  desc: string    
+  is_active: boolean
+  desc: string
 }

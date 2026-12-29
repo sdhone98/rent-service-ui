@@ -1,5 +1,5 @@
-import type { RootState } from "@/app/store"
-import DropDown, { type Option } from "@/components/common/DropDown"
+import { useAppSelector } from "@/app/hooks"
+import DropDown from "@/components/common/DropDown"
 import Page from "@/components/common/Page"
 import Stepper from "@/components/common/Stepper"
 import ComplaintDetailsStep from "@/components/owner/ComplaintAdd/ComplaintDetailsStep"
@@ -9,7 +9,6 @@ import { notify, notifyApiError } from "@/lib/notify"
 import type { ComplaintInputDetails } from "@/types/complaint"
 import type { AllotmentMasterDetails } from "@/types/tenant"
 import { useEffect, useState } from "react"
-import { useSelector } from "react-redux"
 import { useNavigate } from "react-router-dom"
 
 const steps = ["Issue/Complaint"]
@@ -19,19 +18,14 @@ export default function CreateComplainantsMaster() {
     const navigate = useNavigate()
     const [step, setStep] = useState(0)
     const [loading, setLoading] = useState(true)
-    const [complaint, setComplaint] = useState<Partial<ComplaintInputDetails>>({})
+    const [complaint, setComplaint] = useState<Partial<ComplaintInputDetails>>({ is_active: true })
     const [selectedBuilding, setSelectedBuilding] = useState<string>("All")
     const [allotmentId, setAllotmentId] = useState<number | null>(null)
     const [allotments, setAllotments] = useState<AllotmentMasterDetails[]>([])
 
+    const { data: master, status } = useAppSelector((s) => s.masterData)
+    const masterLoading = status === "idle" || status === "loading"
 
-    const { buildingNames, roomStatus, allotmentStatus } = useSelector(
-        (state: RootState) => state.masterData.data
-    )
-
-    const buildingNameOptions: Option[] = buildingNames.map((name) => (
-        { label: name, value: name }
-    ))
     const allotmentOptions = allotments.map((i) => ({
         label: `${i.room_details.build_name} - ${i.room_details.room_no}`,
         value: i.id
@@ -86,8 +80,9 @@ export default function CreateComplainantsMaster() {
                 className="grid w-full gap-2 md:flex md:w-auto md:justify-end grid-cols-2"
             >
                 <DropDown
-                    placeholder="Select Building"
-                    options={buildingNameOptions}
+                    placeholder={masterLoading ? "Loading..." : "Select Building"}
+                    disabled={masterLoading}
+                    options={master.buildingNames.map((b) => ({ value: b, label: b }))}
                     value={selectedBuilding}
                     onChange={(value) => setSelectedBuilding(String(value))}
                     className="max-w-58"
@@ -109,7 +104,8 @@ export default function CreateComplainantsMaster() {
                 <ComplaintDetailsStep
                     defaultValues={complaint}
                     onSubmit={saveComplaint}
-                    submitLabel="Finish"
+                    submitLabel="Submit"
+                    statusUpdate={false}
 
                 />
             </div>

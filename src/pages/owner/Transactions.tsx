@@ -1,17 +1,16 @@
-import type { RootState } from "@/app/store"
 import DropDown, { type Option } from "@/components/common/DropDown"
 import Page from "@/components/common/Page"
 import { Button } from "@/components/ui/button"
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Plus } from "lucide-react"
 import { useEffect, useState } from "react"
-import { useSelector } from "react-redux"
 import { useNavigate } from "react-router-dom"
 import ReceiptsTabView from "./TransactionView/ReciptsTabView"
 import RoomsTabView from "./TransactionView/RoomsTabView"
 import type { AllotmentMasterDetails } from "@/types/tenant"
 import { notifyApiError } from "@/lib/notify"
 import { api } from "@/lib/api"
+import { useAppSelector } from "@/app/hooks"
 
 type TabKey = "receipts" | "rooms"
 
@@ -22,14 +21,8 @@ export default function TransactionsView() {
   const [allotmentId, setAllotmentId] = useState<number | null>(null)
   const [allotments, setAllotments] = useState<AllotmentMasterDetails[]>([])
 
-  const { buildingNames } = useSelector(
-    (state: RootState) => state.masterData.data
-  )
-
-  const buildingNameOptions: Option[] = buildingNames.map((name) => ({
-    label: name,
-    value: name,
-  }))
+  const { data: master, status } = useAppSelector((s) => s.masterData)
+  const masterLoading = status === "idle" || status === "loading"
 
   const allotmentOptions: Option[] = allotments.map((i) => ({
     label: `${i.room_details.build_name} - ${i.room_details.room_no}`,
@@ -85,14 +78,14 @@ export default function TransactionsView() {
 
           {/* Rooms tab: two equal columns. Receipts tab: one full-width dropdown */}
           <div
-            className={`grid w-full gap-2 md:flex md:w-auto md:justify-end ${
-              selectedTab === "rooms" ? "grid-cols-2" : "grid-cols-1"
-            }`}
+            className={`grid w-full gap-2 md:flex md:w-auto md:justify-end ${selectedTab === "rooms" ? "grid-cols-2" : "grid-cols-1"
+              }`}
           >
             <div className="min-w-0 md:w-48">
               <DropDown
-                placeholder="Select Building"
-                options={buildingNameOptions}
+                placeholder={masterLoading ? "Loading..." : "Select Building"}
+                disabled={masterLoading}
+                options={master.buildingNames.map((b) => ({ value: b, label: b }))}
                 value={selectedBuilding}
                 onChange={(value) => {
                   setSelectedBuilding(String(value))

@@ -6,30 +6,17 @@ import { useState } from "react";
 import RoomMasterTabView from "./RoomsView/RoomMasterTabView";
 import AllotmentTabView from "./RoomsView/AllotmentTabView";
 import { useNavigate } from "react-router-dom";
-import DropDown, { type Option } from "@/components/common/DropDown";
-import { useSelector } from "react-redux";
-import type { RootState } from "@/app/store";
+import DropDown from "@/components/common/DropDown";
+import { useAppSelector } from "@/app/hooks";
 
 type TabKey = "master" | "allotment"
 
 export default function RoomsView() {
 
   const navigate = useNavigate()
-  const { buildingNames, roomStatus, allotmentStatus} = useSelector(
-    (state: RootState) => state.masterData.data
-  )
 
-  const buildingNameOptions: Option[] = buildingNames.map((name) => (
-    { label: name, value: name }
-  ))
-
-  const roomStatusOptions: Option[] = roomStatus.map((name) => (
-    { label: name, value: name }
-  ))
-
-const allotementStatusOptions: Option[] = allotmentStatus.map((name) => (
-    { label: name, value: name }
-  ))
+  const { data: master, status } = useAppSelector((s) => s.masterData)
+  const masterLoading = status === "idle" || status === "loading"
 
   const [roomStatusCh, setRoomStatusCh] = useState<string>("ALL")
   const [selectedBuilding, setSelectedBuilding] = useState<string>("All")
@@ -74,10 +61,11 @@ const allotementStatusOptions: Option[] = allotmentStatus.map((name) => (
           >
             <div className="min-w-0 md:w-48">
               <DropDown
-                placeholder="Select Building"
-                options={buildingNameOptions}
+                placeholder={masterLoading ? "Loading..." : "Select Building"}
+                options={master.buildingNames.map((b) => ({ value: b, label: b }))}
                 value={selectedBuilding}
                 onChange={(value) => setSelectedBuilding(String(value))}
+                disabled={masterLoading}
                 className="w-full"
               />
             </div>
@@ -85,9 +73,11 @@ const allotementStatusOptions: Option[] = allotmentStatus.map((name) => (
               <div className="min-w-0 md:w-48">
                 <DropDown
                   placeholder="Room Status"
-                  options={roomStatusOptions}
+                  options={master.roomStatus.map((s) => ({ value: s, label: s }))}
                   value={roomStatusCh}
                   onChange={(value) => setRoomStatusCh(String(value))}
+                  disabled={masterLoading}
+
                   className="w-full"
                 />
               </div>
@@ -96,9 +86,11 @@ const allotementStatusOptions: Option[] = allotmentStatus.map((name) => (
               <div className="min-w-0 md:w-48">
                 <DropDown
                   placeholder="Select allotment"
-                  options={allotementStatusOptions}
+                  options={master.allotmentStatus.map((s) => ({ value: s, label: s }))}
                   value={allotementStatus}
                   onChange={(value) => setAllotementStatus(String(value))}
+                  disabled={masterLoading}
+
                   className="w-full"
                 />
               </div>
