@@ -3,8 +3,7 @@ import { useAppSelector } from "@/app/hooks"
 import { roleHome } from "./RequireAuth"
 
 export default function GuestOnly() {
-  const { user, status } = useAppSelector((s) => s.auth)
-  if (status === "loading") return null
+  const { user } = useAppSelector((s) => s.auth)
   if (user) return <Navigate to={roleHome(user.role)} replace />
   return <Outlet />
 }

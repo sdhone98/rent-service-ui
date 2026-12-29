@@ -1,4 +1,3 @@
-import { useAppDispatch } from "@/app/hooks";
 import Page from "@/components/common/Page";
 import MeterDetailStep from "@/components/owner/RoomMasterAdd/MeterDetailStep";
 import RoomMasterDetailStep from "@/components/owner/RoomMasterAdd/RoomMasterDetailStep";

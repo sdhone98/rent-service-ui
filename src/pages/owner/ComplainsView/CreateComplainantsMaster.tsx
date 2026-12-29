@@ -16,9 +16,9 @@ const steps = ["Issue/Complaint"]
 
 export default function CreateComplainantsMaster() {
     const navigate = useNavigate()
-    const [step, setStep] = useState(0)
-    const [loading, setLoading] = useState(true)
-    const [complaint, setComplaint] = useState<Partial<ComplaintInputDetails>>({ is_active: true })
+    const [step] = useState(0)
+    const [, setLoading] = useState<boolean>(true)
+    const [complaint] = useState<Partial<ComplaintInputDetails>>({ is_active: true })
     const [selectedBuilding, setSelectedBuilding] = useState<string>("All")
     const [allotmentId, setAllotmentId] = useState<number | null>(null)
     const [allotments, setAllotments] = useState<AllotmentMasterDetails[]>([])

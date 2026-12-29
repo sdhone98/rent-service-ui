@@ -18,8 +18,8 @@ export default function AddRoomMasterDataView() {
     const [step, setStep] = useState(0)
     const [roomId, setRoomId] = useState<number | null>(null)
 
-    const [details, setDetails] = useState<Partial<RoomMasterInputDetails>>({})
-    const [meterDetails, setMeteretails] = useState<Partial<MeterInputDetails>>({})
+    const [details] = useState<Partial<RoomMasterInputDetails>>({})
+    const [meterDetails] = useState<Partial<MeterInputDetails>>({})
 
 
     // Save Room Master Details

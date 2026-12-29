@@ -12,10 +12,10 @@ import { useNavigate } from "react-router-dom"
 
 export default function CreateComplainant() {
 
-    const [loading, setLoading] = useState(true)
+    const [, setLoading] = useState(true)
     const navigate = useNavigate()
 
-    const [complaint, setComplaint] = useState<Partial<ComplaintInputDetails>>({})
+    const [complaint] = useState<Partial<ComplaintInputDetails>>({})
 
     const [allotmentId, setAllotmentId] = useState<number | null>(null)
     const [allotments, setAllotments] = useState<AllotmentMasterDetails[]>([])

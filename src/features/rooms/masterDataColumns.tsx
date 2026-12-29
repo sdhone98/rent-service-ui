@@ -31,7 +31,7 @@ export const masterDataColumns: Column<RoomMasterDetails>[] = [
         header: "Area",
         searchText: (t) => `${t.area}${t.layout}`,
         cell: (t) => (
-            t.area | t.layout ? (
+            t.area || t.layout ? (
                 <div>
                     <div className="font-medium">{t.area}</div>
                     <div className="font-medium">{t.layout}</div>

@@ -45,7 +45,7 @@ export default function AllotmentDetailsView() {
     const navigate = useNavigate()
 
     const [editing, setEditing] = useState(false)
-    const [confirmOpen, setConfirmOpen] = useState(false)
+    const [, setConfirmOpen] = useState(false)
     const [complaint, setComplaint] = useState<ComplainantsDetails | null>(null)
 
 

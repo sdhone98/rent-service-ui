@@ -22,7 +22,7 @@ export default function RegisterTenantView() {
   const navigate = useNavigate()
   const [step, setStep] = useState(0)
   const [tenantId, setTenantId] = useState<number | null>(null)
-  const [error, setError] = useState<string | null>(null)
+  const [error] = useState<string | null>(null)
 
   // Keeps what was typed so "Back" doesn't lose it
   const [user, setUser] = useState<Partial<UserDetails>>({ role: "TENANT" })

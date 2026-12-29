@@ -19,7 +19,6 @@ export default function MeterDetailStep({
 
     const {
         register,
-        control,
         handleSubmit,
         formState: { errors, isSubmitting },
     } = useForm<MeterInputDetails>({ defaultValues })

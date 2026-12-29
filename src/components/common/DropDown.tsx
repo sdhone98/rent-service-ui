@@ -48,7 +48,7 @@ export default function DropDown({
     const valueProps = value !== undefined ? { value } : { defaultValue: defaultValue ?? null }
 
     return (
-        <Select
+        <Select<OptionValue>
             items={options}
             name={name}
             disabled={disabled}
