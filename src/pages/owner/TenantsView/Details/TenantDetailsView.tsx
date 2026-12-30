@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState, type ReactNode } from "react"
 import axios from "axios"
 import { useNavigate, useParams } from "react-router-dom"
-import { ArrowLeft, Check, Pencil, Trash2 } from "lucide-react"
+import { ArrowLeft, Check, ExternalLink, Pencil, Trash2 } from "lucide-react"
 import { useAppDispatch, useAppSelector } from "@/app/hooks"
 import Page from "@/components/common/Page"
 import { Badge } from "@/components/ui/badge"
@@ -22,6 +22,7 @@ import UserDetailsStep from "@/components/owner/TenantRegistration/UserDetailsSt
 import ContactDetailsStep from "@/components/owner/TenantRegistration/ContactDetailsStep"
 import AddressDetailsStep from "@/components/owner/TenantRegistration/AddressDetailsStep"
 import DocsDetailsStep from "@/components/owner/TenantRegistration/DocsDetailsStep"
+import PasswordResetDetailsStep from "@/components/owner/TenantRegistration/PasswordResetDetailsStep"
 
 const formatDateTime = (iso?: string) =>
     iso ? new Intl.DateTimeFormat("en-IN", { dateStyle: "medium", timeStyle: "short" }).format(new Date(iso)) : "—"
@@ -55,6 +56,7 @@ export default function TenantDetailsView() {
         [...s.tenants.active.items, ...s.tenants.inactive.items].find((t) => t.id === tenantId)
     )
 
+    const [passwordResetBTN, setPasswordResetBTN] = useState(false)
     const [tenant, setTenant] = useState<TenantAllDetails | null>(cached ?? null)
     const [editing, setEditing] = useState(false)
     const [confirmOpen, setConfirmOpen] = useState(false)
@@ -140,10 +142,17 @@ export default function TenantDetailsView() {
                         <Trash2 />
                         Delete
                     </Button>
+                    {!passwordResetBTN && <Button
+                        onClick={() => {
+                            setPasswordResetBTN(!passwordResetBTN)
+                        }}>
+                        Password Reset
+                        <ExternalLink />
+                    </Button>}
                 </div>
             }
         >
-            <div className="grid gap-6 lg:grid-cols-2">
+            {!passwordResetBTN && <div className="grid gap-6 lg:grid-cols-2">
                 {/* ── Personal ── */}
                 <Section title="Personal details">
                     {editing ? (
@@ -210,7 +219,7 @@ export default function TenantDetailsView() {
                     )}
                 </Section>
 
-                
+
                 {/* ── Docs ── */}
                 <Section title="Docs">
                     {editing ? (
@@ -229,7 +238,14 @@ export default function TenantDetailsView() {
                         <p className="text-sm text-muted-foreground">No documents added yet.</p>
                     )}
                 </Section>
-            </div>
+            </div>}
+
+            {passwordResetBTN && <PasswordResetDetailsStep
+                userId={Number(id)}
+                onSuccess={() => setPasswordResetBTN(!passwordResetBTN)}
+
+
+            />}
 
             {/* ── Delete confirmation ── */}
             <AlertDialog open={confirmOpen} onOpenChange={(o) => !deleting && setConfirmOpen(o)}>
