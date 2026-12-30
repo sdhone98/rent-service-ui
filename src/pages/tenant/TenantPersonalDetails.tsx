@@ -1,10 +1,13 @@
 import Page from "@/components/common/Page"
+import PasswordResetDetailsStep from "@/components/owner/TenantRegistration/PasswordResetDetailsStep"
+import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { api } from "@/lib/api"
 import { notifyApiError } from "@/lib/notify"
 import type { TenantAllDetails } from "@/types/tenant"
-import { Info, Loader2 } from "lucide-react"
+import { ArrowLeft, ExternalLink, Info, Loader2, Lock, Plus, RotateCcwKey } from "lucide-react"
 import { useEffect, useState, type ReactNode } from "react"
+import { useNavigate } from "react-router-dom"
 
 const formatDateTime = (iso?: string) =>
     iso ? new Intl.DateTimeFormat("en-IN", { dateStyle: "medium", timeStyle: "short" }).format(new Date(iso)) : "—"
@@ -32,7 +35,9 @@ function Row({ label, value }: { label: string; value?: ReactNode }) {
 
 
 export default function TenantPersonalDetails() {
+    const navigate = useNavigate()
     const [loading, setLoading] = useState(false)
+    const [passwordResetBTN, setPasswordResetBTN] = useState(false)
     const [tenant, setTenant] = useState<TenantAllDetails>()
     const details = tenant?.name
 
@@ -64,7 +69,19 @@ export default function TenantPersonalDetails() {
     }, [])
 
     return (
-        <Page title="Peronal Details">
+        <Page
+            title="Peronal Details"
+            actions={
+                <Button
+                    onClick={() => {
+                        setPasswordResetBTN(!passwordResetBTN)
+                    }}>
+                    {passwordResetBTN && <ArrowLeft />}
+                    {passwordResetBTN ? "Back" : "Password Reset"}
+                    {!passwordResetBTN && <ExternalLink />}
+                </Button>
+            }
+        >
             {loading && (
                 <div role="status" className="flex items-center gap-3 rounded-lg border border-dashed p-4 text-sm text-muted-foreground">
                     <Loader2 className="h-5 w-5 shrink-0 animate-spin" />
@@ -78,7 +95,7 @@ export default function TenantPersonalDetails() {
                     {"No Tenant details to show yet."}
                 </div>
             )}
-            {details && (
+            {details && !passwordResetBTN && (
                 <div className="grid gap-6 lg:grid-cols-2">
                     {/* ── Personal details ── */}
                     <Section title="Personal details">
@@ -125,8 +142,16 @@ export default function TenantPersonalDetails() {
                 </div>
             )}
 
+            {(details && passwordResetBTN) && (
+                <>
+                    {/* ── Passowrd Reset ── */}
+                    <PasswordResetDetailsStep
+                        userId={tenant?.id}
+                        onSuccess={() => setPasswordResetBTN(!passwordResetBTN)}
+                    />
+                </>
 
-
+            )}
 
         </Page>
     )
