@@ -25,6 +25,10 @@ export interface DocsDetails {
   voter_no: string
 }
 
+export interface PasswordDetails {
+  userpass: string
+}
+
 
 export interface TenantAllDetails {
   id: number

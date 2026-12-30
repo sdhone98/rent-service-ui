@@ -1,5 +1,5 @@
 import { api } from "@/lib/api"
-import type { AddressDetails, ContactDetails, DocsDetails, TenantAllDetails, UserDetails } from "@/types/tenant"
+import type { AddressDetails, ContactDetails, DocsDetails, PasswordDetails, TenantAllDetails, UserDetails } from "@/types/tenant"
 
 interface TenantQueryParams {
   is_active?: boolean
@@ -30,6 +30,9 @@ export async function createTenantUser(payload: UserDetails) {
 // PATCH / PUT already return the full response, so res.message is available
 export const updateTenantUser = (id: number, payload: UserDetails) =>
   api.patch(`/worker/users/${id}/`, payload)
+
+export const ResetTenantPassword = (id: number, payload: PasswordDetails) =>
+  api.patch(`/worker/users/${id}/password-reset/`, payload)
 
 export const deleteTenant = (id: number) => api.delete(`/worker/users/${id}/`)
 
