@@ -5,9 +5,8 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { api } from "@/lib/api"
 import { notifyApiError } from "@/lib/notify"
 import type { TenantAllDetails } from "@/types/tenant"
-import { ArrowLeft, ExternalLink, Info, Loader2, Lock, Plus, RotateCcwKey } from "lucide-react"
+import { ArrowLeft, ExternalLink, Info, Loader2 } from "lucide-react"
 import { useEffect, useState, type ReactNode } from "react"
-import { useNavigate } from "react-router-dom"
 
 const formatDateTime = (iso?: string) =>
     iso ? new Intl.DateTimeFormat("en-IN", { dateStyle: "medium", timeStyle: "short" }).format(new Date(iso)) : "—"
@@ -35,7 +34,6 @@ function Row({ label, value }: { label: string; value?: ReactNode }) {
 
 
 export default function TenantPersonalDetails() {
-    const navigate = useNavigate()
     const [loading, setLoading] = useState(false)
     const [passwordResetBTN, setPasswordResetBTN] = useState(false)
     const [tenant, setTenant] = useState<TenantAllDetails>()
