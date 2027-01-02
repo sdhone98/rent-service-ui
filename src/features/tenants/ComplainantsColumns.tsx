@@ -1,7 +1,7 @@
 import type { Column } from "@/components/common/DataTable";
 import { Badge } from "@/components/ui/badge";
 import type { ComplainantsDetails } from "@/types/tenant";
-import { BadgeCheckIcon, BadgeExclamationPoint } from "lucide-react";
+import { Check, X } from "lucide-react";
 
 const formatDate = (iso: string) =>
     new Intl.DateTimeFormat("en-IN", { dateStyle: "medium" }).format(new Date(iso))
@@ -34,9 +34,9 @@ export const ComplainantsColumns: Column<ComplainantsDetails>[] = [
         cell: (t) => (
             <Badge
                 variant={t?.is_active ? "destructive" : "secondary"}
-            >{t.is_active ? <BadgeExclamationPoint /> :
-                <BadgeCheckIcon />}{t.is_active ? "Un-Resolved" : "Resolved"}
-                </Badge>
+            >{t.is_active ? <X /> :
+                <Check />}{t.is_active ? "Un-Resolved" : "Resolved"}
+            </Badge>
         ),
     },
     {

@@ -1,5 +1,5 @@
 import { api } from "@/lib/api"
-import type { AddressDetails, ContactDetails, DocsDetails, PasswordDetails, TenantAllDetails, UserDetails } from "@/types/tenant"
+import type { AddressDetails, ContactDetails, DocsDetails, PasswordDetails, TenantAllDetails, TenantDashboardData, UserDetails } from "@/types/tenant"
 
 interface TenantQueryParams {
   is_active?: boolean
@@ -31,7 +31,7 @@ export async function createTenantUser(payload: UserDetails) {
 export const updateTenantUser = (id: number, payload: UserDetails) =>
   api.patch(`/worker/users/${id}/`, payload)
 
-export const ResetTenantPassword = (id: number, payload: PasswordDetails) =>
+export const resetTenantPassword = (id: number, payload: PasswordDetails) =>
   api.patch(`/worker/users/${id}/password-reset/`, payload)
 
 export const deleteTenant = (id: number) => api.delete(`/worker/users/${id}/`)
@@ -53,3 +53,6 @@ export const saveDocDetails = (id: number, payload: DocsDetails) =>
 
 export const updateDocDetails = (id: number, payload: DocsDetails) =>
   api.patch(`/worker/users/${id}/docs/`, payload)
+
+export const getTenanatDashboardData = (id: number) =>
+  api.get<TenantDashboardData>(`/worker/tenanat-dashboard/${id}/`)
