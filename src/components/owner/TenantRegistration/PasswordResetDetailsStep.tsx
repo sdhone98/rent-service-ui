@@ -6,7 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { notify, notifyApiError } from "@/lib/notify";
-import { ResetTenantPassword } from "@/features/tenants/tenantApi";
+import { resetTenantPassword } from "@/features/tenants/tenantApi";
 
 interface Props {
     userId: number;
@@ -31,7 +31,7 @@ export default function PasswordResetDetailsStep({
 
         try {
             // Change this URL to match your endpoint
-            const response = await ResetTenantPassword(userId, { userpass: password })
+            const response = await resetTenantPassword(userId, { userpass: password })
             setPassword("");
             setConfirmPassword("");
             notify.success(response.message ?? "Password reset.")

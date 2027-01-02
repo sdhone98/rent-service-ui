@@ -87,7 +87,7 @@ export interface RoomAllotmentInputDetails {
 export interface AllotmentMasterDetails {
   id: number
   room: number
-  start_date: number
+  start_date: string
   end_date: string
   actual_end_date?: string
   is_active: boolean
@@ -123,6 +123,16 @@ export interface TransactionsDetails {
   room_details: AllotmentMasterDetails
 }
 
+export interface TransactionsPlainDetails {
+  id: number
+  amount: number
+  payment_mode: string
+  comment?: string
+  payment_ts: string
+  ts: string
+  is_rent: boolean
+}
+
 
 export interface ComplainantsDetails {
   id: number
@@ -131,4 +141,24 @@ export interface ComplainantsDetails {
   is_active: boolean
   ts: string
   resolve_date?: string
+}
+
+export type RentStatus = "PAID" | "DUE" | "OVERDUE"
+export type ComplaintStatus = "OPEN" | "IN_PROGRESS" | "RESOLVED"
+
+
+
+export interface TenantDashboardData {
+  allotment: AllotmentMasterDetails,
+  payments: TransactionsPlainDetails[],
+  complainants: ComplainantsDetails[],
+  rent: {
+    month_label: string        // "January 2027"
+    due_date: string           // "2027-01-05"
+    rent: number
+    maintenance: number
+    previous_balance: number
+    total_due: number
+    status: RentStatus
+  } | null
 }
